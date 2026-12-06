@@ -3,58 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070708">
+<meta name="theme-color" content="#0a0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Finfluence 2027 | IBA Finance Club</title>
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style type="text/tailwindcss">
   @theme {
     --color-navy-950: #050505;
     --color-navy-900: #0a0a0a;
     --color-navy-800: #121212;
     --color-navy-700: #1a1a1a;
-    --color-cream-50: #fefaf4;
-    --color-cream-100: #f7f2ec;
-    --color-cream-200: #f5e8d8;
-    --color-cream-400: #b8a998;
     --color-gold-300: #ffb347;
-    --color-gold-400: #ff6a1a;
-    --color-gold-500: #e8380a;
-    --font-display: "Sora", "Inter", system-ui, sans-serif;
+    --color-gold-400: #ff6b35;
+    --color-gold-500: #e63900;
+    --font-display: "Clash Display", "Inter", system-ui, sans-serif;
     --font-body: "Inter", system-ui, sans-serif;
   }
 </style>
 <style>
-  /* ============================================================
-     DESIGN TOKENS
-     ============================================================ */
   :root {
-    --sidebar-w: 268px;
-    --sidebar-w-collapsed: 78px;
-    --topbar-h: 68px;
-    --bnav-h: 68px;
-
-    --orange: #ff6a1a;
-    --orange-soft: #ff8a4c;
-    --orange-deep: #e8380a;
-    --ember: #ff3d00;
-    --amber: #ffb347;
-    --mint: #34d399;
-
-    --text: #f7f2ec;
-    --muted: #9d948b;
-    --muted-2: #6f6862;
-
-    --line: rgba(255,255,255,.07);
-    --line-2: rgba(255,255,255,.045);
-    --glass: rgba(255,255,255,.035);
-    --glass-2: rgba(255,255,255,.018);
-
-    /* legacy aliases (kept: referenced by inline styles / older markup) */
+    --sidebar-w: 260px;
+    --sidebar-w-collapsed: 72px;
+    --topbar-h: 64px;
+    --bnav-h: 66px;
     --ember-300: #ff8a5c;
     --ember-400: #ff6b35;
     --ember-500: #ff5722;
@@ -63,7 +38,7 @@
     --red-600: #cc2e00;
     --amber-300: #ffb347;
     --cream-50: #fefaf4;
-    --cream-100: #f7f2ec;
+    --cream-100: #fef6ee;
     --cream-200: #f5e8d8;
     --cream-400: #b8a998;
     --ink-950: #050505;
@@ -73,48 +48,31 @@
     --ink-700: #1e1e1e;
     --ink-600: #2a2a2a;
   }
-
   * { -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; }
-  [hidden] { display: none !important; }
-
   body {
-    background:
-      radial-gradient(1200px 680px at 84% -12%, rgba(255,106,26,.14), transparent 58%),
-      radial-gradient(900px 560px at -8% 108%, rgba(232,56,10,.11), transparent 62%),
-      #070708;
-    color: var(--text);
+    background: var(--ink-950);
+    color: var(--cream-100);
     font-family: var(--font-body, 'Inter', system-ui, sans-serif);
     -webkit-font-smoothing: antialiased;
     overscroll-behavior-y: none;
-    min-height: 100vh;
   }
-  .font-display { font-family: var(--font-display, 'Sora', 'Inter', sans-serif); letter-spacing: -.01em; }
+  .font-display { font-family: var(--font-display, 'Clash Display', 'Inter', sans-serif); }
 
-  ::selection { background: rgba(255,106,26,.35); color: #fff; }
-
-  /* thin scrollbars */
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: rgba(255,106,26,.22); border-radius: 99px; }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(255,106,26,.4); }
-
-  /* ============================================================
-     SPLASH
-     ============================================================ */
+  /* ---------- Splash ---------- */
   #splash {
     position: fixed; inset: 0; z-index: 200;
     display: flex; align-items: center; justify-content: center;
     background:
-      radial-gradient(1100px 620px at 50% 18%, rgba(255,106,26,.22), transparent 60%),
-      radial-gradient(900px 560px at 50% 100%, rgba(230,57,0,.16), transparent 65%),
-      linear-gradient(170deg, #0b0b0d 0%, #050505 100%);
+      radial-gradient(1100px 620px at 50% 18%, rgba(255,107,53,.20), transparent 60%),
+      radial-gradient(900px 560px at 50% 100%, rgba(230,57,0,.14), transparent 65%),
+      linear-gradient(170deg, #0a0a0a 0%, #050505 100%);
     overflow: hidden;
-    transition: opacity .7s ease, visibility .7s ease;
+    transition: opacity .65s ease, visibility .65s ease;
   }
   #splash::before {
     content: ''; position: absolute; inset: -25%;
-    background: radial-gradient(circle at 50% 50%, rgba(255,106,26,.10), transparent 70%);
+    background: radial-gradient(circle at 50% 50%, rgba(255,107,53,.08), transparent 70%);
     animation: splashGlow 7s ease-in-out infinite;
     pointer-events: none;
   }
@@ -124,574 +82,309 @@
     display: flex; flex-direction: column; align-items: center;
     text-align: center; padding: 2rem; max-width: 560px; width: 100%;
   }
-  /* logo: no frame, larger */
   .splash-club {
+    width: 92px; height: 92px; border-radius: 26px;
+    background: linear-gradient(135deg, rgba(255,107,53,.18), rgba(230,57,0,.05));
+    border: 1px solid rgba(255,107,53,.28);
     display: flex; align-items: center; justify-content: center;
-    margin-bottom: 1.7rem;
+    margin-bottom: 1.6rem;
+    box-shadow: 0 12px 40px rgba(230,57,0,.22), inset 0 1px 0 rgba(255,255,255,.08);
     animation: splashIn .8s cubic-bezier(.34,1.56,.64,1) both;
+    overflow: hidden;
   }
-  .splash-club img { width: 140px; height: 140px; object-fit: contain; }
+  .splash-club img { width: 100%; height: 100%; object-fit: contain; }
   .splash-club-fallback {
-    font-family: var(--font-display); font-weight: 800; font-size: 1.9rem;
-    color: var(--orange-soft); letter-spacing: .04em;
+    font-family: var(--font-display); font-weight: 800; font-size: 1.5rem;
+    color: var(--ember-400); letter-spacing: .04em;
   }
   .splash-eyebrow {
-    font-size: .72rem; letter-spacing: .34em; text-transform: uppercase;
-    color: var(--orange-soft); font-weight: 700; margin-bottom: 1rem;
+    font-size: .72rem; letter-spacing: .32em; text-transform: uppercase;
+    color: var(--ember-400); font-weight: 700; margin-bottom: 1rem;
     animation: splashIn .9s .15s cubic-bezier(.34,1.56,.64,1) both;
   }
   .splash-title {
-    font-family: var(--font-display); font-weight: 800;
+    font-family: var(--font-display); font-weight: 700;
     font-size: clamp(2.6rem, 8vw, 4.2rem); line-height: 1;
-    color: var(--text); margin: 0; letter-spacing: -.03em;
+    color: var(--cream-100); margin: 0;
     animation: splashIn 1s .25s cubic-bezier(.34,1.56,.64,1) both;
   }
   .splash-title .accent {
-    background: linear-gradient(135deg, #ffb347, #ff3d00);
+    background: linear-gradient(135deg, #ff8a5c, #e63900);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .splash-sub {
-    font-size: 1rem; color: var(--muted);
+    font-size: 1rem; color: var(--cream-400);
     margin: .95rem 0 0; letter-spacing: .01em;
     animation: splashIn 1s .4s cubic-bezier(.34,1.56,.64,1) both;
   }
   .splash-divider {
     width: 64px; height: 2px;
-    background: linear-gradient(90deg, transparent, rgba(255,106,26,.75), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255,107,53,.65), transparent);
     margin: 1.7rem 0;
     animation: splashIn 1s .5s cubic-bezier(.34,1.56,.64,1) both;
   }
-  /* sponsor: no pill frame, larger */
   .splash-sponsor {
     display: flex; align-items: center; gap: .85rem;
-    animation: splashIn 1s .6s cubic-bezier(.34,1.56,.64,1) both;
+    padding: .7rem 1.15rem .7rem .85rem;
+    border-radius: 18px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(255,255,255,.07);
+    box-shadow: 0 0 32px rgba(255,107,53,.16), inset 0 1px 0 rgba(255,255,255,.06);
+    animation: splashIn 1s .6s cubic-bezier(.34,1.56,.64,1) both, sponsorGlow 3.2s 1.8s ease-in-out infinite;
   }
   .splash-sponsor-label {
     font-size: .68rem; text-transform: uppercase; letter-spacing: .2em;
-    color: var(--muted); font-weight: 700;
+    color: var(--cream-400); font-weight: 700;
   }
-  .splash-sponsor img { height: 58px; width: auto; filter: drop-shadow(0 0 18px rgba(255,179,71,.45)); }
+  .splash-sponsor img { height: 32px; width: auto; filter: drop-shadow(0 0 10px rgba(255,179,71,.35)); }
   .splash-sponsor-fallback {
-    font-family: var(--font-display); font-weight: 700; font-size: 1.3rem;
-    color: var(--amber); letter-spacing: .02em;
+    font-family: var(--font-display); font-weight: 700; font-size: 1rem;
+    color: var(--amber-300); letter-spacing: .02em;
   }
   .splash-loading {
     margin-top: 2.6rem; width: 220px;
     animation: splashIn 1s .75s cubic-bezier(.34,1.56,.64,1) both;
   }
   .splash-bar {
-    height: 3px; background: rgba(255,255,255,.09);
+    height: 3px; background: rgba(255,255,255,.08);
     border-radius: 99px; overflow: hidden;
   }
   .splash-bar span {
     display: block; height: 100%; width: 42%;
-    background: linear-gradient(90deg, #ff6a1a, #ffb347);
+    background: linear-gradient(90deg, #ff6b35, #ffb347);
     border-radius: 99px;
     animation: splashLoad 2.1s ease-in-out infinite;
   }
   .splash-loading-text {
     margin-top: .9rem; font-size: .7rem;
-    color: var(--muted); letter-spacing: .16em;
+    color: var(--cream-400); letter-spacing: .14em;
     text-transform: uppercase; font-weight: 700;
   }
   @keyframes splashIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes splashLoad { 0% { transform: translateX(-100%); } 100% { transform: translateX(280%); } }
   @keyframes splashGlow { 0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.09); } }
   @keyframes sponsorGlow {
-    0%, 100% { box-shadow: 0 0 34px rgba(255,106,26,.18), inset 0 1px 0 rgba(255,255,255,.07); }
-    50% { box-shadow: 0 0 50px rgba(255,106,26,.36), inset 0 1px 0 rgba(255,255,255,.07); }
+    0%, 100% { box-shadow: 0 0 32px rgba(255,107,53,.16), inset 0 1px 0 rgba(255,255,255,.06); }
+    50% { box-shadow: 0 0 46px rgba(255,107,53,.32), inset 0 1px 0 rgba(255,255,255,.06); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #splash::before, .splash-bar span, .splash-sponsor { animation: none !important; }
   }
 
-  /* ============================================================
-     SHARED SURFACES
-     ============================================================ */
+  /* ---------- Backgrounds ---------- */
   .app-bg {
     background:
-      radial-gradient(1100px 620px at 88% -8%, rgba(255,106,26,.10), transparent 55%),
-      radial-gradient(900px 520px at -5% 105%, rgba(232,56,10,.08), transparent 60%),
-      #070708;
+      radial-gradient(1100px 600px at 88% -8%, rgba(255,87,34,.10), transparent 55%),
+      radial-gradient(900px 500px at -5% 105%, rgba(230,57,0,.08), transparent 60%),
+      linear-gradient(170deg, #0f0f0f 0%, #050505 65%);
   }
   .login-art {
     background:
-      radial-gradient(900px 520px at 12% 8%, rgba(255,106,26,.18), transparent 58%),
-      radial-gradient(700px 420px at 88% 92%, rgba(232,56,10,.16), transparent 55%),
-      linear-gradient(155deg, #151517 0%, #050505 78%);
+      radial-gradient(900px 520px at 12% 8%, rgba(255,107,53,.18), transparent 58%),
+      radial-gradient(700px 420px at 88% 92%, rgba(230,57,0,.16), transparent 55%),
+      linear-gradient(155deg, #151515 0%, #050505 75%);
   }
-
   .panel {
-    position: relative;
-    background: linear-gradient(160deg, rgba(255,255,255,.055) 0%, rgba(255,255,255,.016) 100%);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    box-shadow:
-      0 24px 60px -28px rgba(0,0,0,.95),
-      inset 0 1px 0 rgba(255,255,255,.055);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: linear-gradient(160deg, #151515 0%, #0f0f0f 100%);
+    border: 1px solid rgba(255,107,53,.08);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.35);
   }
-  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
   .panel-h {
-    font-family: var(--font-display, 'Sora', sans-serif);
-    font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
-    color: var(--orange-soft); font-weight: 700;
+    font-family: var(--font-display, 'Clash Display', sans-serif);
+    font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ember-400); font-weight: 700;
   }
-  .chip-live {
-    display: inline-flex; align-items: center; gap: .35rem;
-    font-size: .6rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--mint); background: rgba(52,211,153,.10);
-    border: 1px solid rgba(52,211,153,.28); border-radius: 99px; padding: .2rem .55rem;
-  }
-  .chip-live::before {
-    content: ''; width: 5px; height: 5px; border-radius: 50%;
-    background: var(--mint); box-shadow: 0 0 0 0 rgba(52,211,153,.6);
-    animation: pulseDot 1.8s infinite;
-  }
-
-  /* ============================================================
-     TILES / BARS
-     ============================================================ */
   .tile {
-    background: linear-gradient(160deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
-    border: 1px solid var(--line-2);
-    border-radius: 16px; padding: .85rem .95rem;
-    transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, background .25s;
+    background: #151515;
+    border: 1px solid rgba(255,255,255,.05);
+    border-radius: 14px; padding: .8rem .9rem;
+    transition: border-color .2s, transform .2s;
   }
-  .tile:hover {
-    border-color: rgba(255,106,26,.28);
-    background: linear-gradient(160deg, rgba(255,106,26,.09), rgba(255,255,255,.012));
-    transform: translateY(-2px);
-  }
-  .tile-l {
-    font-size: .64rem; color: var(--muted-2); text-transform: uppercase;
-    letter-spacing: .1em; font-weight: 700;
-  }
-  .tile-v {
-    font-size: 1.32rem; font-weight: 700; margin-top: 4px;
-    font-family: var(--font-display, 'Sora', sans-serif);
-    color: var(--text); line-height: 1.1; letter-spacing: -.02em;
-  }
-  .tile-s { font-size: .7rem; color: var(--muted); margin-top: 4px; }
-  .bar {
-    height: 6px; background: rgba(255,255,255,.07); border-radius: 99px;
-    margin-top: 9px; overflow: hidden;
-  }
-  .bar > span {
-    display: block; height: 100%;
-    background: linear-gradient(90deg, #ff6a1a, #ffb347);
-    border-radius: 99px; transition: width .6s cubic-bezier(.2,.8,.2,1);
-    box-shadow: 0 0 12px rgba(255,106,26,.5);
-  }
+  .tile:hover { border-color: rgba(255,107,53,.2); }
+  .tile-l { font-size: .67rem; color: #8f8578; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+  .tile-v { font-size: 1.3rem; font-weight: 700; margin-top: 3px; font-family: var(--font-display, 'Clash Display', sans-serif); color: var(--cream-100); }
+  .tile-s { font-size: .7rem; color: #8f8578; margin-top: 3px; }
+  .bar { height: 6px; background: rgba(255,255,255,.07); border-radius: 99px; margin-top: 7px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: linear-gradient(90deg, #ff6b35, #ffb347); border-radius: 99px; transition: width .5s ease; }
 
-  /* ============================================================
-     KPI CARDS (new dashboard strip)
-     ============================================================ */
-  .kpi-grid {
-    display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px;
+  /* ---------- Team logo (leaderboard + topbar) ---------- */
+  .team-logo-sm {
+    position: relative; width: 26px; height: 26px; border-radius: 7px;
+    background: linear-gradient(135deg, rgba(255,107,53,.22), rgba(230,57,0,.08));
+    border: 1px solid rgba(255,107,53,.22);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; flex-shrink: 0;
   }
-  @media (max-width: 420px) { .kpi-grid { grid-template-columns: 1fr; } }
-  .kpi {
-    position: relative; overflow: hidden;
-    background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
-    border: 1px solid var(--line);
-    border-radius: 20px; padding: .95rem 1rem 1rem;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 18px 40px -30px #000;
-    transition: border-color .25s, transform .25s cubic-bezier(.2,.8,.2,1);
+  .team-logo-sm span {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: .72rem; color: var(--ember-400);
   }
-  .kpi::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(120% 80% at 100% 0%, rgba(255,106,26,.16), transparent 60%);
-    opacity: .8;
-  }
-  .kpi:hover { border-color: rgba(255,106,26,.3); transform: translateY(-2px); }
-  .kpi-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; position: relative; z-index: 1; }
-  .kpi-label { font-size: .64rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
-  .kpi-tag {
-    font-size: .6rem; font-weight: 800; letter-spacing: .06em;
-    color: var(--orange-soft); background: rgba(255,106,26,.13);
-    border: 1px solid rgba(255,106,26,.22); border-radius: 99px; padding: .1rem .45rem;
-  }
-  .kpi-tag.up { color: var(--mint); background: rgba(52,211,153,.12); border-color: rgba(52,211,153,.28); }
-  .kpi-tag.down { color: #fca5a5; background: rgba(248,113,113,.12); border-color: rgba(248,113,113,.28); }
-  .kpi-value {
-    font-family: var(--font-display, 'Sora', sans-serif);
-    font-size: 1.3rem; font-weight: 700; margin-top: .45rem; letter-spacing: -.02em;
-    position: relative; z-index: 1;
-  }
-  .kpi-sub { font-size: .7rem; color: var(--muted); margin-top: .2rem; position: relative; z-index: 1; }
-  .spark { display: block; width: 100%; height: 34px; margin-top: .55rem; position: relative; z-index: 1; }
-  .spark-empty { height: 34px; margin-top: .55rem; border-bottom: 1px dashed rgba(255,255,255,.1); }
+  .team-logo-sm img { width: 100%; height: 100%; object-fit: cover; }
+  .team-cell { display: flex; align-items: center; gap: .55rem; }
 
-  /* ============================================================
-     BUTTONS
-     ============================================================ */
+  /* ---------- Buttons ---------- */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-    padding: .7rem 1.15rem; border-radius: 14px; font-weight: 600; font-size: .88rem;
-    transition: background .16s, opacity .16s, transform .12s, box-shadow .18s, filter .16s, border-color .16s;
-    cursor: pointer; border: none; font-family: inherit; white-space: nowrap;
+    padding: .7rem 1.15rem; border-radius: 12px; font-weight: 600; font-size: .9rem;
+    transition: background .15s, opacity .15s, transform .1s, box-shadow .15s, filter .15s;
+    cursor: pointer; border: none; font-family: inherit;
   }
-  .btn:active:not(:disabled) { transform: scale(.975); }
-  .btn:disabled { opacity: .38; cursor: not-allowed; }
+  .btn:active:not(:disabled) { transform: scale(.97); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
   .btn-gold {
-    background: linear-gradient(135deg, #ff8a4c 0%, #ff6a1a 42%, #e8380a 100%);
-    color: #fff;
-    box-shadow: 0 8px 26px -8px rgba(255,106,26,.85), inset 0 1px 0 rgba(255,255,255,.22);
+    background: linear-gradient(135deg, #ff6b35 0%, #e63900 100%);
+    color: #fff; box-shadow: 0 4px 18px rgba(230,57,0,.3);
   }
-  .btn-gold:hover:not(:disabled) { filter: brightness(1.08); box-shadow: 0 12px 34px -8px rgba(255,106,26,1), inset 0 1px 0 rgba(255,255,255,.25); }
+  .btn-gold:hover:not(:disabled) { filter: brightness(1.1); box-shadow: 0 6px 24px rgba(230,57,0,.45); }
   .btn-ghost {
-    background: rgba(255,255,255,.045); color: var(--text);
+    background: rgba(255,255,255,.04); color: var(--cream-100);
     border: 1px solid rgba(255,255,255,.1);
   }
-  .btn-ghost:hover:not(:disabled) { background: rgba(255,106,26,.1); border-color: rgba(255,106,26,.3); color: #fff; }
+  .btn-ghost:hover:not(:disabled) { background: rgba(255,107,53,.08); border-color: rgba(255,107,53,.25); }
   .btn-danger {
     background: rgba(230,57,0,.15); color: #ff8a5c;
-    border: 1px solid rgba(230,57,0,.32);
+    border: 1px solid rgba(230,57,0,.3);
   }
-  .btn-lg { padding: .92rem 1.3rem; font-size: .95rem; border-radius: 15px; }
 
-  /* ============================================================
-     FORMS
-     ============================================================ */
-  .field-wrap { position: relative; }
-  .field-icon {
-    position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
-    width: 18px; height: 18px; stroke: var(--muted-2); fill: none;
-    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
-    pointer-events: none; transition: stroke .2s;
-  }
+  /* ---------- Forms ---------- */
   .field {
-    width: 100%; background: rgba(8,8,9,.85);
-    border: 1px solid rgba(255,255,255,.1); border-radius: 14px;
-    padding: .85rem 1rem; color: #fff; outline: none; font-size: .92rem;
-    transition: border-color .2s, box-shadow .2s, background .2s;
-    font-family: inherit;
+    width: 100%; background: #0a0a0a;
+    border: 1px solid rgba(255,255,255,.1); border-radius: 12px;
+    padding: .8rem .95rem; color: #fff; outline: none; font-size: .92rem;
+    transition: border-color .2s, box-shadow .2s;
   }
-  .field:focus { border-color: rgba(255,106,26,.75); box-shadow: 0 0 0 4px rgba(255,106,26,.13); background: rgba(12,12,14,.95); }
-  .field::placeholder { color: #4a4744; }
-  .field.has-icon { padding-left: 46px; }
-  .field.has-toggle { padding-right: 48px; }
-  .field:focus ~ .field-icon, .field-wrap:focus-within .field-icon { stroke: var(--orange-soft); }
-  .pw-toggle {
-    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-    width: 34px; height: 34px; display: grid; place-items: center;
-    border-radius: 10px; background: transparent; border: none; cursor: pointer;
-    color: var(--muted-2); transition: color .18s, background .18s;
-  }
-  .pw-toggle:hover { color: var(--orange-soft); background: rgba(255,106,26,.1); }
-  .pw-toggle svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .pw-toggle .eye-off { display: none; }
-  .pw-toggle.on .eye-on { display: none; }
-  .pw-toggle.on .eye-off { display: block; }
+  .field:focus { border-color: #ff6b35; box-shadow: 0 0 0 3px rgba(255,107,53,.15); }
+  .field::placeholder { color: #4a4a4a; }
 
-  /* ============================================================
-     PILLS
-     ============================================================ */
+  /* ---------- Pills ---------- */
   .pill {
     display: inline-flex; align-items: center; gap: .4rem;
-    padding: .26rem .7rem; border-radius: 99px; font-size: .7rem; font-weight: 700;
-    border: 1px solid transparent; letter-spacing: .04em; white-space: nowrap;
+    padding: .24rem .68rem; border-radius: 99px; font-size: .72rem; font-weight: 700;
+    border: 1px solid transparent; letter-spacing: .02em; white-space: nowrap;
   }
-  .p-open { background: rgba(52,211,153,.13); color: #6ee7b7; border-color: rgba(52,211,153,.32); }
+  .p-open { background: rgba(52,211,153,.12); color: #6ee7b7; border-color: rgba(52,211,153,.3); }
   .p-locked { background: rgba(255,179,71,.14); color: #ffb347; border-color: rgba(255,179,71,.35); }
   .p-wait { background: rgba(148,163,184,.1); color: #cbd5e1; border-color: rgba(148,163,184,.22); }
   .p-done { background: rgba(96,165,250,.12); color: #93c5fd; border-color: rgba(96,165,250,.28); }
 
-  /* ============================================================
-     DECISION CARDS
-     ============================================================ */
+  /* ---------- Decision cards ---------- */
   .dcard {
-    background: linear-gradient(160deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
-    border: 1px solid var(--line-2);
-    border-radius: 18px; padding: 1.1rem;
-    transition: border-color .25s, box-shadow .25s, background .25s;
-  }
-  .dcard:hover { border-color: rgba(255,106,26,.24); }
-  .dcard.has-err {
-    border-color: rgba(248,113,113,.55);
-    box-shadow: 0 0 0 3px rgba(248,113,113,.09), inset 0 1px 0 rgba(255,255,255,.04);
-  }
-  .dlabel { font-weight: 700; font-size: .92rem; color: var(--text); }
-  .dhelp { font-size: .78rem; color: var(--muted); margin: .3rem 0 .8rem; line-height: 1.55; }
-  .lim {
-    font-size: .66rem; color: var(--orange-soft); white-space: nowrap; font-weight: 700;
-    background: rgba(255,106,26,.1); border: 1px solid rgba(255,106,26,.18);
-    padding: .16rem .5rem; border-radius: 99px;
-  }
-  .cons { font-size: .76rem; color: #b8a998; margin-top: .6rem; min-height: 1.1rem; line-height: 1.5; }
-  .err { font-size: .76rem; color: #fca5a5; margin-top: .35rem; font-weight: 500; }
-
-  /* number input */
-  .numwrap {
-    display: flex; align-items: center; gap: .3rem;
-    background: rgba(8,8,9,.85); border: 1px solid rgba(255,255,255,.12);
-    border-radius: 12px; padding: .45rem .7rem; width: 8.5rem; flex-shrink: 0;
+    background: #151515;
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 16px; padding: 1.1rem;
     transition: border-color .2s, box-shadow .2s;
   }
-  .numwrap:focus-within { border-color: rgba(255,106,26,.75); box-shadow: 0 0 0 3px rgba(255,106,26,.12); }
-  .numwrap input {
-    background: transparent; width: 100%; color: #fff; outline: none;
-    font-weight: 600; text-align: right; font-size: .92rem; min-width: 0; font-family: inherit;
+  .dcard:hover { border-color: rgba(255,107,53,.18); }
+  .dcard.has-err { border-color: rgba(248,113,113,.55); box-shadow: 0 0 0 3px rgba(248,113,113,.08); }
+  .dlabel { font-weight: 700; font-size: .92rem; color: var(--cream-100); }
+  .dhelp { font-size: .78rem; color: #8f8578; margin: .3rem 0 .75rem; line-height: 1.5; }
+  .lim { font-size: .68rem; color: var(--ember-400); white-space: nowrap; font-weight: 600; }
+  .cons { font-size: .76rem; color: #b8a998; margin-top: .55rem; min-height: 1.1rem; }
+  .err { font-size: .76rem; color: #fca5a5; margin-top: .3rem; font-weight: 500; }
+
+  /* ---------- Number input ---------- */
+  .numwrap {
+    display: flex; align-items: center; gap: .3rem;
+    background: #0a0a0a; border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px; padding: .4rem .65rem; width: 8.5rem; flex-shrink: 0;
+    transition: border-color .2s;
   }
+  .numwrap:focus-within { border-color: #ff6b35; }
+  .numwrap input { background: transparent; width: 100%; color: #fff; outline: none; font-weight: 600; text-align: right; font-size: .92rem; min-width: 0; }
   .numwrap input::-webkit-outer-spin-button, .numwrap input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-  .numwrap span { color: var(--muted-2); font-size: .78rem; }
-  input[type=range] { accent-color: #ff6a1a; width: 100%; min-width: 0; height: 22px; }
+  .numwrap span { color: #8f8578; font-size: .78rem; }
+  input[type=range] { accent-color: #ff6b35; width: 100%; min-width: 0; }
 
   .tier, .resp {
     border: 1px solid rgba(255,255,255,.1);
-    background: rgba(8,8,9,.7); border-radius: 14px; padding: .7rem .75rem;
+    background: #0a0a0a; border-radius: 12px; padding: .65rem .7rem;
     text-align: left; cursor: pointer;
-    transition: border-color .18s, background .18s, transform .12s, box-shadow .18s;
+    transition: border-color .15s, background .15s, transform .1s;
   }
-  .tier:hover:not(:disabled), .resp:hover:not(:disabled) {
-    border-color: rgba(255,106,26,.45); transform: translateY(-1px);
-    background: rgba(255,106,26,.06);
-  }
-  .tier.sel, .resp.sel {
-    border-color: rgba(255,106,26,.9); background: rgba(255,106,26,.12);
-    box-shadow: 0 0 0 2px rgba(255,106,26,.18), 0 8px 20px -12px rgba(255,106,26,.9);
-  }
-  .tier:disabled, .resp:disabled { cursor: not-allowed; opacity: .45; }
+  .tier:hover:not(:disabled), .resp:hover:not(:disabled) { border-color: rgba(255,107,53,.4); transform: translateY(-1px); }
+  .tier.sel, .resp.sel { border-color: #ff6b35; background: rgba(255,107,53,.1); box-shadow: 0 0 0 2px rgba(255,107,53,.15); }
+  .tier:disabled, .resp:disabled { cursor: not-allowed; opacity: .5; }
 
-  /* ============================================================
-     TABLES
-     ============================================================ */
+  /* ---------- Tables ---------- */
   table.hist { width: 100%; font-size: .76rem; border-collapse: collapse; }
-  table.hist th {
-    text-align: right; color: var(--muted-2); font-weight: 700; padding: .55rem .5rem;
-    border-bottom: 1px solid var(--line); white-space: nowrap; font-size: .64rem;
-    text-transform: uppercase; letter-spacing: .08em;
-  }
-  table.hist td {
-    text-align: right; padding: .55rem .5rem; border-bottom: 1px solid rgba(255,255,255,.035);
-    white-space: nowrap; color: var(--text); vertical-align: middle;
-  }
+  table.hist th { text-align: right; color: #8f8578; font-weight: 600; padding: .5rem .5rem; border-bottom: 1px solid rgba(255,255,255,.07); white-space: nowrap; font-size: .66rem; text-transform: uppercase; letter-spacing: .05em; }
+  table.hist td { text-align: right; padding: .5rem .5rem; border-bottom: 1px solid rgba(255,255,255,.04); white-space: nowrap; color: var(--cream-100); vertical-align: middle; }
   table.hist th:first-child, table.hist td:first-child { text-align: left; }
-  table.hist tbody tr { transition: background .15s; }
-  table.hist tbody tr:hover { background: rgba(255,106,26,.045); }
+  table.hist tbody tr:hover { background: rgba(255,107,53,.03); }
   .pos { color: #6ee7b7; } .neg { color: #fca5a5; }
 
-  /* ============================================================
-     PERFORMANCE CHART
-     ============================================================ */
-  .chart-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .68rem; color: var(--muted); margin-bottom: 10px; }
-  .chart-legend span { display: inline-flex; align-items: center; gap: .35rem; }
-  .chart-legend i { width: 8px; height: 8px; border-radius: 3px; display: inline-block; }
-  .chart-legend i.rev { background: linear-gradient(135deg,#ff8a4c,#ff6a1a); }
-  .chart-legend i.cost { background: rgba(148,163,184,.6); }
-  .chart-legend i.pro { background: linear-gradient(135deg,#34d399,#10b981); }
-  .chart-bars {
-    display: flex; align-items: flex-end; gap: 10px;
-    height: 130px; padding: 10px 4px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .chart-col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; gap: 6px; min-width: 0; }
-  .chart-group { display: flex; align-items: flex-end; justify-content: center; gap: 3px; flex: 1; min-height: 0; }
-  .chart-bar {
-    width: 100%; max-width: 12px; border-radius: 4px 4px 2px 2px;
-    transition: height .6s cubic-bezier(.2,.8,.2,1), filter .2s;
-    min-height: 2px;
-  }
-  .chart-bar.rev { background: linear-gradient(180deg,#ff8a4c,#ff6a1a); box-shadow: 0 0 14px -4px rgba(255,106,26,.9); }
-  .chart-bar.cost { background: linear-gradient(180deg, rgba(148,163,184,.75), rgba(148,163,184,.35)); }
-  .chart-bar.pro { background: linear-gradient(180deg,#34d399,#059669); }
-  .chart-bar.pro.neg { background: linear-gradient(180deg,#f87171,#b91c1c); }
-  .chart-col:hover .chart-bar { filter: brightness(1.25); }
-  .chart-x { font-size: .62rem; color: var(--muted-2); text-align: center; font-weight: 700; letter-spacing: .06em; }
-
-  /* ============================================================
-     LOGIN
-     ============================================================ */
-  .login-shell { display: grid; grid-template-columns: 1fr; min-height: 100vh; }
-  @media (min-width: 1024px) { .login-shell { grid-template-columns: 1.06fr .94fr; } }
-
-  .login-hero {
-    position: relative; display: none; flex-direction: column; justify-content: space-between;
-    padding: 46px 54px; overflow: hidden;
-    background:
-      radial-gradient(900px 560px at 8% 4%, rgba(255,106,26,.20), transparent 58%),
-      radial-gradient(700px 460px at 96% 96%, rgba(232,56,10,.18), transparent 55%),
-      linear-gradient(155deg, #141416 0%, #050505 80%);
-    border-right: 1px solid rgba(255,255,255,.05);
-  }
-  @media (min-width: 1024px) { .login-hero { display: flex; } }
-  .hero-glow {
-    position: absolute; width: 620px; height: 620px; right: -220px; top: -180px;
-    background: radial-gradient(circle, rgba(255,106,26,.22), transparent 65%);
-    filter: blur(20px); pointer-events: none;
-    animation: floaty 9s ease-in-out infinite;
-  }
-  .hero-grid {
-    position: absolute; inset: 0; pointer-events: none; opacity: .35;
-    background-image:
-      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(80% 60% at 30% 40%, #000 20%, transparent 80%);
-    -webkit-mask-image: radial-gradient(80% 60% at 30% 40%, #000 20%, transparent 80%);
-  }
-  .hero-top { position: relative; display: flex; align-items: center; gap: 12px; }
-  .hero-club { height: 56px; width: auto; }
-  .hero-top-sep { width: 1px; height: 24px; background: rgba(255,255,255,.16); }
-  .hero-kicker { font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; color: var(--orange-soft); font-weight: 700; }
-  .hero-mid { position: relative; max-width: 540px; }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: .45rem;
-    font-size: .64rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
-    color: var(--amber); background: rgba(255,106,26,.1);
-    border: 1px solid rgba(255,106,26,.24); border-radius: 99px; padding: .3rem .75rem;
-    margin-bottom: 1.35rem;
-  }
-  .hero-title {
-    font-family: var(--font-display, 'Sora', sans-serif); font-weight: 800;
-    font-size: clamp(3rem, 5vw, 4.4rem); line-height: .98; letter-spacing: -.04em; margin: 0;
-    color: #fff;
-  }
-  .hero-title-accent {
-    background: linear-gradient(120deg, #ffb347 0%, #ff6a1a 45%, #e8380a 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .hero-sub { margin-top: 1.5rem; font-size: 1.02rem; line-height: 1.65; color: var(--muted); max-width: 440px; }
-  .hero-feats { display: flex; gap: 26px; margin-top: 2.2rem; flex-wrap: wrap; }
-  .hero-feat { display: flex; flex-direction: column; }
-  .hero-feat strong {
-    font-family: var(--font-display, 'Sora', sans-serif); font-size: 1.5rem; font-weight: 800;
-    background: linear-gradient(135deg, #ffb347, #ff6a1a);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .hero-feat span { font-size: .7rem; color: var(--muted-2); text-transform: uppercase; letter-spacing: .1em; font-weight: 700; margin-top: 2px; }
-  .hero-bottom {
-    position: relative; display: flex; align-items: center; gap: 16px;
-    padding: 16px 20px; border-radius: 20px;
-    background: rgba(255,255,255,.035);
-    border: 1px solid rgba(255,255,255,.07);
-    box-shadow: 0 20px 50px -30px #000, inset 0 1px 0 rgba(255,255,255,.06);
-    width: fit-content;
-  }
-  .hero-bottom .powered {
-    font-size: .62rem; letter-spacing: .2em; text-transform: uppercase;
-    color: var(--muted-2); font-weight: 800; max-width: 74px; line-height: 1.4;
-  }
-  .sponsor-logo { height: 76px; width: auto; filter: drop-shadow(0 6px 18px rgba(255,106,26,.35)); }
-  @media (min-width: 1280px) { .sponsor-logo { height: 92px; } }
-
-  .login-form-side {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 32px 20px 40px; position: relative;
-  }
-  .login-card {
-    width: 100%; max-width: 430px; padding: 30px 26px;
-    border-radius: 26px;
-    background: linear-gradient(165deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
-    border: 1px solid rgba(255,255,255,.09);
-    box-shadow: 0 40px 90px -50px #000, 0 0 0 1px rgba(255,106,26,.05), inset 0 1px 0 rgba(255,255,255,.08);
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  }
-  @media (min-width: 640px) { .login-card { padding: 34px 32px; } }
-  .login-logo-wrap { display: flex; justify-content: center; margin-bottom: 22px; min-height: 96px; align-items: center; }
-  .login-logo-wrap img { height: 88px; width: auto; filter: drop-shadow(0 8px 24px rgba(255,106,26,.28)); }
-  .login-title { font-family: var(--font-display, 'Sora', sans-serif); font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; }
-  .login-sub { font-size: .82rem; color: var(--muted); margin-top: .25rem; }
-  .login-foot { font-size: .72rem; color: var(--muted-2); text-align: center; margin-top: 22px; max-width: 380px; }
-
-  /* ============================================================
-     SIDEBAR
-     ============================================================ */
+  /* ---------- Sidebar (desktop) ---------- */
   .sidebar {
     position: fixed; top: 0; left: 0; bottom: 0; z-index: 45;
     width: var(--sidebar-w);
-    background: linear-gradient(180deg, rgba(16,16,18,.98) 0%, rgba(7,7,8,.99) 100%);
-    border-right: 1px solid rgba(255,255,255,.06);
+    background: linear-gradient(180deg, #0f0f0f 0%, #080808 100%);
+    border-right: 1px solid rgba(255,107,53,.08);
     display: flex; flex-direction: column;
     transition: width .3s cubic-bezier(.4,0,.2,1);
     overflow: hidden;
-    backdrop-filter: blur(20px);
-  }
-  .sidebar::after {
-    content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 1px;
-    background: linear-gradient(180deg, transparent, rgba(255,106,26,.35), transparent);
-    pointer-events: none;
   }
   .sidebar.collapsed { width: var(--sidebar-w-collapsed); }
   .sidebar-brand {
-    display: flex; align-items: center; gap: .75rem;
-    padding: 1.15rem 1.05rem; border-bottom: 1px solid rgba(255,255,255,.055);
-    min-height: 74px;
+    display: flex; align-items: center; gap: .7rem;
+    padding: 1.1rem 1rem; border-bottom: 1px solid rgba(255,107,53,.08);
+    min-height: 68px;
   }
   .sidebar-brand .brand-text { white-space: nowrap; overflow: hidden; transition: opacity .2s; }
   .sidebar.collapsed .sidebar-brand .brand-text { opacity: 0; pointer-events: none; }
-  .sidebar-brand img { height: 42px; width: auto; flex-shrink: 0; }
-  .brand-title { font-family: var(--font-display, 'Sora', sans-serif); font-weight: 700; font-size: .92rem; color: #fff; line-height: 1.15; letter-spacing: -.01em; }
-  .brand-year { background: linear-gradient(120deg,#ffb347,#ff6a1a); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .brand-sub { font-size: .56rem; color: var(--orange-soft); font-weight: 800; letter-spacing: .16em; margin-top: 3px; }
-  .sidebar-nav { flex: 1; padding: .9rem .7rem; overflow-y: auto; overflow-x: hidden; }
+  .sidebar-brand img { height: 32px; width: auto; flex-shrink: 0; }
+  .sidebar-nav { flex: 1; padding: .8rem .6rem; overflow-y: auto; overflow-x: hidden; }
   .sidebar-nav::-webkit-scrollbar { width: 3px; }
+  .sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,107,53,.2); border-radius: 99px; }
   .nav-item {
     display: flex; align-items: center; gap: .8rem;
-    padding: .72rem .85rem; margin-bottom: .25rem;
-    border-radius: 12px; cursor: pointer;
-    color: var(--muted); font-size: .86rem; font-weight: 500;
+    padding: .7rem .85rem; margin-bottom: .2rem;
+    border-radius: 10px; cursor: pointer;
+    color: #8f8578; font-size: .86rem; font-weight: 500;
     white-space: nowrap; overflow: hidden;
-    transition: background .18s, color .18s, border-color .18s;
+    transition: background .15s, color .15s;
     border: 1px solid transparent; position: relative;
   }
-  .nav-item:hover { background: rgba(255,106,26,.07); color: var(--text); }
+  .nav-item:hover { background: rgba(255,107,53,.06); color: var(--cream-100); }
   .nav-item.active {
-    background: linear-gradient(90deg, rgba(255,106,26,.18), rgba(255,106,26,.03));
-    color: var(--orange-soft); border-color: rgba(255,106,26,.2);
-    font-weight: 600;
+    background: linear-gradient(90deg, rgba(255,107,53,.16), rgba(255,107,53,.03));
+    color: #ff8a5c; border-color: rgba(255,107,53,.18);
   }
   .nav-item.active::before {
     content: ''; position: absolute; left: 0; top: 22%; bottom: 22%;
     width: 3px; border-radius: 0 4px 4px 0;
-    background: linear-gradient(180deg, #ffb347, #ff3d00);
-    box-shadow: 0 0 12px rgba(255,106,26,.8);
+    background: linear-gradient(180deg, #ff6b35, #e63900);
   }
   .nav-item .nav-label { transition: opacity .2s; }
   .sidebar.collapsed .nav-item .nav-label { opacity: 0; pointer-events: none; }
   .nav-icon { width: 20px; height: 20px; flex-shrink: 0; display: grid; place-items: center; }
   .nav-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .sidebar-foot { padding: .5rem .7rem 1rem; }
   .sidebar-toggle {
-    width: 100%; padding: .6rem;
-    border-radius: 12px; background: rgba(255,106,26,.07);
-    border: 1px solid rgba(255,106,26,.14);
-    color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center;
-    transition: background .16s, color .16s;
+    margin: .5rem .6rem 1rem; padding: .55rem;
+    border-radius: 10px; background: rgba(255,107,53,.06);
+    border: 1px solid rgba(255,107,53,.12);
+    color: #8f8578; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background .15s, color .15s;
   }
-  .sidebar-toggle:hover { background: rgba(255,106,26,.15); color: var(--orange-soft); }
+  .sidebar-toggle:hover { background: rgba(255,107,53,.12); color: #ff8a5c; }
   .sidebar-toggle svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; transition: transform .3s; }
   .sidebar.collapsed .sidebar-toggle svg { transform: rotate(180deg); }
 
-  /* ============================================================
-     TOPBAR
-     ============================================================ */
+  /* ---------- Topbar ---------- */
   .topbar {
     position: fixed; top: 0; right: 0; z-index: 40;
     left: var(--sidebar-w);
     height: var(--topbar-h);
-    background: rgba(8,8,9,.82);
-    backdrop-filter: blur(24px) saturate(140%);
-    -webkit-backdrop-filter: blur(24px) saturate(140%);
-    border-bottom: 1px solid rgba(255,255,255,.06);
+    background: rgba(10,10,10,.92);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,107,53,.1);
     display: flex; align-items: center; gap: .8rem;
     padding: 0 1.25rem;
     transition: left .3s cubic-bezier(.4,0,.2,1);
   }
   .sidebar.collapsed ~ .topbar { left: var(--sidebar-w-collapsed); }
-  .topbar-team { font-family: var(--font-display, 'Sora', sans-serif); font-weight: 600; font-size: .88rem; color: #fff; letter-spacing: -.01em; }
-  .topbar-id { font-size: .66rem; color: var(--muted-2); font-family: ui-monospace, monospace; letter-spacing: .04em; }
-  .topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-  .timer-chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: .35rem .7rem; border-radius: 10px;
-    background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.08);
-    font-size: .78rem; color: var(--muted);
-  }
-  .timer-chip svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
 
-  /* ============================================================
-     MAIN LAYOUT
-     ============================================================ */
+  /* ---------- Main content ---------- */
   .main-wrap {
     margin-left: var(--sidebar-w);
     padding-top: var(--topbar-h);
@@ -699,218 +392,161 @@
     min-height: 100vh;
   }
   .sidebar.collapsed ~ .main-wrap { margin-left: var(--sidebar-w-collapsed); }
-  .workspace {
-    max-width: 1400px; margin: 0 auto;
-    padding: 20px 16px 100px;
-    display: grid; grid-template-columns: minmax(0,1fr); gap: 16px;
-    align-items: start;
-  }
-  .ws-left { display: flex; flex-direction: column; gap: 16px; order: 2; min-width: 0; }
-  .ws-right { display: flex; flex-direction: column; gap: 16px; order: 1; min-width: 0; }
-  @media (min-width: 1024px) {
-    .workspace { grid-template-columns: minmax(0, 372px) minmax(0, 1fr); padding: 24px 26px 60px; gap: 20px; }
-    .ws-left { order: 1; }
-    .ws-right { order: 2; }
-  }
 
-  /* ============================================================
-     NOTIFICATIONS
-     ============================================================ */
+  /* ---------- Notifications ---------- */
   .notif-bell { position: relative; }
   .notif-bell .badge {
-    position: absolute; top: 1px; right: 1px;
-    min-width: 17px; height: 17px; padding: 0 4px; border-radius: 99px;
-    background: linear-gradient(135deg, #ff6a1a, #e8380a); color: #fff;
-    font-size: .58rem; font-weight: 800;
-    display: grid; place-items: center; border: 2px solid #0a0a0b;
-    box-shadow: 0 0 10px rgba(255,106,26,.7);
+    position: absolute; top: 2px; right: 2px;
+    min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px;
+    background: linear-gradient(135deg, #ff5722, #e63900); color: #fff;
+    font-size: .6rem; font-weight: 700;
+    display: grid; place-items: center; border: 2px solid #0a0a0a;
   }
   .notif-panel {
-    position: absolute; top: calc(100% + 12px); right: 0;
-    width: 366px; max-height: 460px; overflow-y: auto;
-    background: linear-gradient(170deg, #141416, #0b0b0d);
-    border: 1px solid rgba(255,106,26,.18);
-    border-radius: 20px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.95);
+    position: absolute; top: calc(100% + 10px); right: 0;
+    width: 360px; max-height: 440px; overflow-y: auto;
+    background: #121212; border: 1px solid rgba(255,107,53,.15);
+    border-radius: 16px; box-shadow: 0 24px 70px rgba(0,0,0,.65);
     z-index: 50; display: none;
   }
   .notif-panel.show { display: block; animation: dropIn .22s cubic-bezier(.34,1.56,.64,1); }
   .notif-panel::-webkit-scrollbar { width: 3px; }
+  .notif-panel::-webkit-scrollbar-thumb { background: rgba(255,107,53,.2); border-radius: 99px; }
   .notif-item {
     padding: .85rem 1rem; border-bottom: 1px solid rgba(255,255,255,.04);
-    display: flex; gap: .7rem; transition: background .16s;
+    display: flex; gap: .7rem; transition: background .15s;
   }
-  .notif-item:hover { background: rgba(255,106,26,.05); }
+  .notif-item:hover { background: rgba(255,107,53,.04); }
   .notif-item:last-child { border-bottom: none; }
   .notif-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
-  .notif-dot.info { background: #60a5fa; box-shadow: 0 0 10px rgba(96,165,250,.7); }
-  .notif-dot.warn { background: #ffb347; box-shadow: 0 0 10px rgba(255,179,71,.7); }
-  .notif-dot.crisis { background: #ff3d00; animation: pulseDot 1.6s infinite; }
-  .notif-dot.success { background: #34d399; box-shadow: 0 0 10px rgba(52,211,153,.7); }
+  .notif-dot.info { background: #60a5fa; }
+  .notif-dot.warn { background: #ffb347; }
+  .notif-dot.crisis { background: #e63900; animation: pulseDot 1.6s infinite; }
+  .notif-dot.success { background: #34d399; }
 
-  /* ============================================================
-     TOASTS
-     ============================================================ */
+  /* ---------- Toasts ---------- */
   #toasts {
-    position: fixed; top: calc(var(--topbar-h) + 12px); right: 14px; z-index: 90;
+    position: fixed; top: calc(var(--topbar-h) + 10px); right: 12px; z-index: 80;
     display: flex; flex-direction: column; gap: .5rem;
-    width: min(370px, calc(100vw - 24px));
-    pointer-events: none;
+    width: min(360px, calc(100vw - 24px));
   }
   .toast {
-    border-radius: 16px; border: 1px solid; padding: .85rem 1rem;
-    font-size: .84rem; font-weight: 500; box-shadow: 0 20px 50px -18px rgba(0,0,0,.9);
-    animation: toastIn .3s cubic-bezier(.34,1.56,.64,1); backdrop-filter: blur(14px);
-    transition: opacity .3s, transform .3s; pointer-events: auto;
+    border-radius: 14px; border: 1px solid; padding: .8rem 1rem;
+    font-size: .84rem; font-weight: 500; box-shadow: 0 14px 44px rgba(0,0,0,.5);
+    animation: toastIn .3s cubic-bezier(.34,1.56,.64,1); backdrop-filter: blur(12px);
+    transition: opacity .3s, transform .3s;
   }
-  .toast.info { background: rgba(20,20,22,.96); border-color: rgba(255,106,26,.4); color: var(--text); }
-  .toast.ok { background: rgba(6,60,46,.95); border-color: rgba(52,211,153,.5); color: #d1fae5; }
-  .toast.error { background: rgba(90,22,18,.96); border-color: rgba(248,113,113,.5); color: #fee2e2; }
-  .toast.crisis { background: rgba(88,22,14,.97); border-color: #e8380a; color: #fee2e2; border-left: 4px solid #ff3d00; }
+  .toast.info { background: rgba(21,21,21,.96); border-color: rgba(255,107,53,.35); color: var(--cream-100); }
+  .toast.ok { background: rgba(6,78,59,.94); border-color: rgba(52,211,153,.5); color: #d1fae5; }
+  .toast.error { background: rgba(127,29,29,.94); border-color: rgba(248,113,113,.5); color: #fee2e2; }
+  .toast.crisis { background: rgba(120,30,20,.96); border-color: #e63900; color: #fee2e2; border-left: 4px solid #e63900; }
 
-  /* ============================================================
-     MODAL
-     ============================================================ */
-  #modal {
-    position: fixed; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center;
-    padding: 0; background: rgba(0,0,0,.8); backdrop-filter: blur(6px);
-  }
+  /* ---------- Modal ---------- */
+  #modal { position: fixed; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center; padding: 0; background: rgba(0,0,0,.78); backdrop-filter: blur(4px); }
   @media (min-width: 640px) { #modal { align-items: center; padding: 1rem; } }
   #modal[hidden] { display: none; }
   #modal-body {
-    background: linear-gradient(165deg, #161618, #0b0b0d);
-    border: 1px solid rgba(255,106,26,.18);
-    border-radius: 26px 26px 0 0;
-    width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; padding: 1.5rem;
-    box-shadow: 0 -30px 90px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);
+    background: linear-gradient(160deg, #151515, #0f0f0f);
+    border: 1px solid rgba(255,107,53,.15);
+    border-radius: 22px 22px 0 0;
+    width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto; padding: 1.5rem;
+    box-shadow: 0 30px 80px rgba(0,0,0,.7);
     animation: sheetUp .3s cubic-bezier(.34,1.56,.64,1);
   }
   @media (min-width: 640px) {
-    #modal-body { border-radius: 24px; max-height: 90vh; padding: 1.9rem; animation: modalIn .25s cubic-bezier(.34,1.56,.64,1); }
+    #modal-body { border-radius: 20px; max-height: 90vh; padding: 1.8rem; animation: modalIn .25s cubic-bezier(.34,1.56,.64,1); }
   }
 
-  /* ============================================================
-     BOTTOM NAV (mobile)
-     ============================================================ */
+  /* ---------- Bottom nav (mobile) ---------- */
   .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0;
     height: calc(var(--bnav-h) + env(safe-area-inset-bottom, 0px));
     padding: 6px 8px env(safe-area-inset-bottom, 0px);
-    background: rgba(9,9,10,.94);
-    backdrop-filter: blur(26px) saturate(140%);
-    -webkit-backdrop-filter: blur(26px) saturate(140%);
-    border-top: 1px solid rgba(255,255,255,.07);
+    background: rgba(10,10,10,.96);
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    border-top: 1px solid rgba(255,107,53,.14);
     display: flex; align-items: stretch;
     z-index: 45;
   }
   .bnav-item {
     flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 3px; background: transparent; border: none;
-    color: rgba(255,255,255,.42);
-    font-size: .62rem; font-weight: 600; letter-spacing: .02em;
+    color: rgba(255,255,255,.4);
+    font-size: .63rem; font-weight: 600; letter-spacing: .02em;
     cursor: pointer; padding: 4px; position: relative;
     font-family: inherit;
-    transition: color .16s;
+    transition: color .15s;
   }
   .bnav-item svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .bnav-item.active { color: var(--orange-soft); }
+  .bnav-item.active { color: #ff6b35; }
   .bnav-item.active::before {
     content: '';
-    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    width: 26px; height: 3px;
-    background: linear-gradient(90deg, #ffb347, #ff3d00);
-    border-radius: 0 0 4px 4px;
-    box-shadow: 0 0 14px rgba(255,106,26,.9);
+    position: absolute; top: 2px; left: 50%; transform: translateX(-50%);
+    width: 24px; height: 3px;
+    background: linear-gradient(90deg, #ff6b35, #e63900);
+    border-radius: 0 0 3px 3px;
   }
 
-  /* ============================================================
-     MORE SHEET
-     ============================================================ */
+  /* ---------- More bottom sheet ---------- */
   #more-sheet { position: fixed; inset: 0; z-index: 65; }
   #more-sheet[hidden] { display: none; }
-  .sheet-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.72); backdrop-filter: blur(4px); animation: fadeIn .2s; }
+  .sheet-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.7); backdrop-filter: blur(3px); animation: fadeIn .2s; }
   .sheet-panel {
     position: absolute; bottom: 0; left: 0; right: 0;
-    background: linear-gradient(180deg, #17171a, #0a0a0c);
-    border-radius: 26px 26px 0 0;
-    border-top: 1px solid rgba(255,106,26,.22);
+    background: linear-gradient(180deg, #151515, #0a0a0a);
+    border-radius: 22px 22px 0 0;
+    border-top: 1px solid rgba(255,107,53,.18);
     padding: 0 1rem calc(env(safe-area-inset-bottom, 0px) + 1.2rem);
     animation: sheetUp .3s cubic-bezier(.34,1.56,.64,1);
-    max-height: 80vh; overflow-y: auto;
+    max-height: 80vh;
   }
-  .sheet-handle { width: 40px; height: 4px; background: rgba(255,255,255,.2); border-radius: 99px; margin: 10px auto 16px; }
-  .sheet-title { font-family: var(--font-display, 'Sora', sans-serif); font-size: 1.05rem; font-weight: 700; color: #fff; margin: 0 .4rem .8rem; }
-  .sheet-list { display: flex; flex-direction: column; gap: 5px; }
+  .sheet-handle { width: 38px; height: 4px; background: rgba(255,255,255,.18); border-radius: 99px; margin: 10px auto 16px; }
+  .sheet-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--cream-100); margin: 0 .4rem .8rem; }
+  .sheet-list { display: flex; flex-direction: column; gap: 4px; }
   .sheet-item {
     display: flex; align-items: center; gap: .9rem;
-    padding: .95rem 1rem; border-radius: 15px;
-    background: rgba(255,255,255,.035); border: 1px solid transparent;
-    color: var(--text); font-size: .92rem; font-weight: 500;
-    cursor: pointer; transition: background .16s, border-color .16s;
+    padding: .95rem 1rem; border-radius: 14px;
+    background: rgba(255,255,255,.03); border: 1px solid transparent;
+    color: var(--cream-100); font-size: .92rem; font-weight: 500;
+    cursor: pointer; transition: background .15s, border-color .15s;
     font-family: inherit; text-align: left;
   }
-  .sheet-item:hover, .sheet-item:active { background: rgba(255,106,26,.1); border-color: rgba(255,106,26,.22); }
-  .sheet-item svg { width: 20px; height: 20px; stroke: var(--orange-soft); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .sheet-item:hover, .sheet-item:active { background: rgba(255,107,53,.08); border-color: rgba(255,107,53,.2); }
+  .sheet-item svg { width: 20px; height: 20px; stroke: #ff8a5c; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
   .sheet-item.danger { color: #ff8a5c; }
   .sheet-item.danger svg { stroke: #ff8a5c; }
 
-  /* ============================================================
-     TOUR
-     ============================================================ */
-  #spot {
-    position: fixed; border: 2px solid #ff6a1a; border-radius: 18px;
-    box-shadow: 0 0 0 9999px rgba(3,3,5,.9), 0 0 30px rgba(255,106,26,.55);
-    transition: all .3s ease; pointer-events: none; z-index: 60;
-  }
+  /* ---------- Tour ---------- */
+  #spot { position: fixed; border: 2px solid #ff6b35; border-radius: 16px; box-shadow: 0 0 0 9999px rgba(4,4,8,.88); transition: all .3s ease; pointer-events: none; z-index: 60; }
   #tip {
-    position: fixed; z-index: 61; width: min(390px, calc(100vw - 24px));
-    background: linear-gradient(165deg, #ffffff, #f4efe9); color: #14100e;
-    border-radius: 20px; padding: 1.25rem 1.35rem;
-    box-shadow: 0 30px 70px rgba(0,0,0,.7), 0 0 0 1px rgba(255,106,26,.25);
+    position: fixed; z-index: 61; width: min(380px, calc(100vw - 24px));
+    background: var(--cream-100); color: #0a0a0a; border-radius: 18px; padding: 1.2rem 1.3rem;
+    box-shadow: 0 24px 60px rgba(0,0,0,.65);
     animation: tipIn .2s;
   }
 
-  /* ============================================================
-     TEAM LOGO CHIP
-     ============================================================ */
-  .team-logo-sm {
-    position: relative;
-    width: 28px;
-    height: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    flex-shrink: 0;
-  }
-  .team-logo-sm span {
-    font-family: var(--font-display, 'Sora', sans-serif);
-    font-weight: 700;
-    font-size: .78rem;
-    color: var(--orange-soft);
-  }
-  .team-logo-sm img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    position: absolute;
-    inset: 0;
-  }
-  .team-cell {
-    display: flex;
-    align-items: center;
-    gap: .55rem;
-  }
-
-  /* ============================================================
-     MISC / ANIMATION
-     ============================================================ */
-  .spin { width: 18px; height: 18px; border: 3px solid rgba(255,255,255,.22); border-top-color: #fff; border-radius: 50%; animation: sp .7s linear infinite; display: inline-block; }
+  /* ---------- Misc ---------- */
+  .spin { width: 18px; height: 18px; border: 3px solid rgba(255,255,255,.2); border-top-color: #fff; border-radius: 50%; animation: sp .7s linear infinite; display: inline-block; }
   .floaty { animation: floaty 7s ease-in-out infinite; }
   .flash { animation: flashBox 1.5s ease-out 2; }
-  .crisis-border { border-left: 3px solid #ff3d00 !important; background: linear-gradient(90deg, rgba(255,61,0,.14), transparent 65%) !important; }
-  .market-glow {
-    position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-    background: radial-gradient(120% 90% at 100% 0%, rgba(255,106,26,.14), transparent 58%);
+  .crisis-border { border-left: 3px solid #e63900 !important; background: linear-gradient(90deg, rgba(230,57,0,.12), transparent 60%) !important; }
+
+  /* ---------- Responsive ---------- */
+  .mobile-only { display: none; }
+  @media (max-width: 1023px) {
+    :root { --sidebar-w: 0px; --sidebar-w-collapsed: 0px; --topbar-h: 60px; }
+    .sidebar { display: none; }
+    .topbar { left: 0; padding: 0 .9rem; gap: .5rem; }
+    .main-wrap { margin-left: 0 !important; padding-bottom: calc(var(--bnav-h) + env(safe-area-inset-bottom, 0px) + 20px); }
+    .desktop-only { display: none !important; }
+    .mobile-only { display: flex; }
+    .notif-panel { position: fixed; top: calc(var(--topbar-h) + 8px); right: 8px; left: 8px; width: auto; max-height: calc(100vh - var(--topbar-h) - 100px); }
+    #toasts { top: calc(var(--topbar-h) + 8px); right: 8px; left: 8px; width: auto; }
+  }
+  @media (min-width: 1024px) {
+    .bottom-nav { display: none; }
+    #more-sheet { display: none !important; }
+    .mobile-only { display: none !important; }
   }
 
   @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
@@ -921,40 +557,20 @@
   @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
   @keyframes tipIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes pulseDot { 0%,100% { box-shadow: 0 0 0 0 rgba(255,61,0,.65); } 50% { box-shadow: 0 0 0 6px rgba(255,61,0,0); } }
-  @keyframes flashBox { 0% { box-shadow: 0 0 0 0 rgba(255,106,26,.9); } 100% { box-shadow: 0 0 0 18px rgba(255,106,26,0); } }
-
-  /* ============================================================
-     RESPONSIVE
-     ============================================================ */
-  .mobile-only { display: none; }
-  @media (max-width: 1023px) {
-    :root { --sidebar-w: 0px; --sidebar-w-collapsed: 0px; --topbar-h: 62px; }
-    .sidebar { display: none; }
-    .topbar { left: 0; padding: 0 .85rem; gap: .5rem; }
-    .main-wrap { margin-left: 0 !important; padding-bottom: calc(var(--bnav-h) + env(safe-area-inset-bottom, 0px) + 12px); }
-    .desktop-only { display: none !important; }
-    .mobile-only { display: flex; }
-    .notif-panel { position: fixed; top: calc(var(--topbar-h) + 8px); right: 8px; left: 8px; width: auto; max-height: calc(100vh - var(--topbar-h) - 110px); }
-    #toasts { top: calc(var(--topbar-h) + 8px); right: 8px; left: 8px; width: auto; }
-  }
-  @media (min-width: 1024px) {
-    .bottom-nav { display: none; }
-    #more-sheet { display: none !important; }
-    .mobile-only { display: none !important; }
-  }
-  @media (max-width: 640px) {
-    .numwrap { width: 7rem; padding: .4rem .6rem; }
-    .dcard { padding: 1rem; border-radius: 16px; }
-    .panel { border-radius: 20px; }
-    .tile-v { font-size: 1.15rem; }
-    .kpi-value { font-size: 1.12rem; }
-    .kpi { padding: .85rem .85rem .9rem; border-radius: 18px; }
-  }
+  @keyframes pulseDot { 0%,100% { box-shadow: 0 0 0 0 rgba(230,57,0,.6); } 50% { box-shadow: 0 0 0 6px rgba(230,57,0,0); } }
+  @keyframes flashBox { 0% { box-shadow: 0 0 0 0 rgba(255,107,53,.9); } 100% { box-shadow: 0 0 0 16px rgba(255,107,53,0); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .floaty, .flash, .notif-dot.crisis, #splash::before, .splash-bar span, .splash-sponsor { animation: none !important; }
+    .floaty, .flash, .notif-dot.crisis { animation: none; }
     * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+
+  /* Small input tweaks on mobile */
+  @media (max-width: 640px) {
+    .numwrap { width: 7rem; padding: .35rem .55rem; }
+    .dcard { padding: 1rem; border-radius: 14px; }
+    .panel { border-radius: 16px; }
+    .tile-v { font-size: 1.15rem; }
   }
 </style>
 </head>
@@ -985,80 +601,60 @@
 <div id="toasts" aria-live="polite"></div>
 
 <!-- ================= SCREEN 1: LOGIN ================= -->
-<main id="screen-login" hidden class="login-shell">
-
-  <!-- Hero / brand panel -->
-  <section class="login-hero">
-    <div class="hero-glow"></div>
-    <div class="hero-grid"></div>
-
-    <div class="hero-top">
-      <img src="assets/iba-finance-club-logo.png" alt="IBA Finance Club" class="hero-club" onerror="logoFallback(this, 'IBA Finance Club', 'font-display font-bold text-gold-400 tracking-wide text-sm')">
-      <div class="hero-top-sep"></div>
-      <span class="hero-kicker">IBA Finance Club</span>
+<main id="screen-login" hidden class="min-h-screen grid lg:grid-cols-2">
+  <section class="login-art hidden lg:flex flex-col justify-between p-12">
+    <div class="flex items-center gap-3">
+      <img src="assets/iba-finance-club-logo.png" alt="IBA Finance Club" class="h-10 w-auto" onerror="logoFallback(this, 'IBA Finance Club', 'font-display font-bold text-gold-400 tracking-wide text-sm')">
+      <div class="h-6 w-px bg-white/15"></div>
+      <div class="text-xs tracking-[.22em] uppercase text-gold-400 font-bold">Finfluence 2027</div>
     </div>
-
-    <div class="hero-mid">
-      <span class="hero-badge">Season 2027 · Live Simulation</span>
-      <h1 class="hero-title">Finfluence<br><span class="hero-title-accent">2027</span></h1>
-      <p class="hero-sub">Run your own biryani empire. Set the price, build the kitchen, read the market, and outplay every team on the leaderboard.</p>
-      <div class="hero-feats">
-        <div class="hero-feat"><strong>6</strong><span>Rounds</span></div>
-        <div class="hero-feat"><strong>5</strong><span>Decisions</span></div>
-        <div class="hero-feat"><strong>1</strong><span>Champion</span></div>
+    <div>
+      <h1 class="font-display text-5xl xl:text-6xl font-bold leading-[1.05] text-cream-100">
+        Finfluence<br><span class="bg-gradient-to-r from-gold-400 to-gold-500 bg-clip-text text-transparent">2027</span>
+      </h1>
+      <p class="mt-6 text-lg text-cream-400/80 max-w-md leading-relaxed">Run your own biryani empire. Set the price, build the kitchen, read the market, and outplay every team on the leaderboard.</p>
+      <div class="mt-8 flex items-center gap-4">
+        <div class="h-px w-12 bg-gradient-to-r from-gold-400 to-transparent"></div>
+        <div class="text-sm text-cream-400/80">Presented by <span class="text-gold-300 font-semibold">IBA Finance Club</span></div>
+      </div>
+      <div class="mt-4 flex items-center gap-3">
+        <span class="text-[11px] uppercase tracking-widest text-cream-400/50 font-semibold">Powered by</span>
+        <img src="assets/jani-biryani-logo.png" alt="Jani Biryani" class="h-9 w-auto" onerror="logoFallback(this, 'Jani Biryani')">
       </div>
     </div>
-
-    <div class="hero-bottom">
-      <span class="powered">Powered by</span>
-      <img src="assets/jani-biryani-logo.png" alt="Jani Biryani" class="sponsor-logo" onerror="logoFallback(this, 'Jani Biryani')">
+    <div class="flex gap-2">
+      <span class="h-1.5 w-8 rounded-full bg-gradient-to-r from-gold-400 to-gold-500"></span>
+      <span class="h-1.5 w-3 rounded-full bg-white/10"></span>
+      <span class="h-1.5 w-3 rounded-full bg-white/10"></span>
     </div>
   </section>
 
-  <!-- Login form panel -->
-  <section class="login-form-side">
-    <div class="login-card">
-      <div class="login-logo-wrap">
-        <img src="assets/jani-biryani-logo.png" alt="Jani Biryani" onerror="logoFallback(this)">
+  <section class="flex items-center justify-center p-5 sm:p-6 min-h-screen lg:min-h-0">
+    <div class="w-full max-w-md">
+      <div class="flex justify-center mb-8 min-h-16 items-center">
+        <img src="assets/jani-biryani-logo.png" alt="Jani Biryani" class="h-16 w-auto" onerror="logoFallback(this)">
       </div>
-
-      <div class="text-center">
-        <h2 class="login-title">Team Login</h2>
-        <p class="login-sub">Finfluence 2027 &middot; IBA Finance Club</p>
+      <div class="panel p-6 sm:p-7">
+        <h2 class="font-display text-2xl font-bold text-cream-100">Team Login</h2>
+        <p class="text-cream-400/70 text-sm mt-1">Finfluence 2027 &middot; IBA Finance Club</p>
+        <form id="login-form" class="mt-6 space-y-4" novalidate>
+          <div>
+            <label for="teamId" class="block text-sm font-semibold mb-1.5 text-cream-100">Team ID</label>
+            <input id="teamId" class="field" placeholder="T-BIR-001" autocomplete="username" autocapitalize="characters" spellcheck="false">
+          </div>
+          <div>
+            <label for="password" class="block text-sm font-semibold mb-1.5 text-cream-100">Password</label>
+            <input id="password" type="password" class="field" placeholder="Enter your team password" autocomplete="current-password">
+          </div>
+          <div id="login-error" role="alert" class="hidden text-sm rounded-lg bg-red-500/10 border border-red-400/40 text-red-200 px-3 py-2"></div>
+          <button id="login-btn" type="submit" class="btn btn-gold w-full !py-3">
+            <span id="login-spin" class="spin hidden"></span><span id="login-label">Take your seat</span>
+          </button>
+        </form>
+        <p id="preview-link" class="hidden mt-5 text-xs text-cream-400/60 text-center">Backend not connected yet. <a class="text-gold-400 underline hover:text-gold-300" href="?preview=1">Preview with sample data</a></p>
       </div>
-
-      <form id="login-form" class="mt-7 space-y-4" novalidate>
-        <div>
-          <label for="teamId" class="block text-sm font-semibold mb-1.5 text-cream-100">Team ID</label>
-          <div class="field-wrap">
-            <input id="teamId" class="field has-icon" placeholder="T-BIR-001" autocomplete="username" autocapitalize="characters" spellcheck="false">
-            <svg class="field-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>
-          </div>
-        </div>
-
-        <div>
-          <label for="password" class="block text-sm font-semibold mb-1.5 text-cream-100">Password</label>
-          <div class="field-wrap">
-            <input id="password" type="password" class="field has-icon has-toggle" placeholder="Enter your team password" autocomplete="current-password">
-            <svg class="field-icon" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-            <button type="button" id="pw-toggle" class="pw-toggle" aria-label="Show password">
-              <svg class="eye-on" viewBox="0 0 24 24"><path d="M1.5 12S5 5.5 12 5.5 22.5 12 22.5 12 19 18.5 12 18.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
-              <svg class="eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.6 10.6 0 0 1 12 20c-7 0-10.5-8-10.5-8a19.5 19.5 0 0 1 4.2-5.06"/><path d="M9.9 5.24A10.4 10.4 0 0 1 12 5c7 0 10.5 7 10.5 7a19.6 19.6 0 0 1-2.3 3.4"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M2 2l20 20"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <div id="login-error" role="alert" class="hidden text-sm rounded-xl bg-red-500/10 border border-red-400/40 text-red-200 px-3.5 py-2.5"></div>
-
-        <button id="login-btn" type="submit" class="btn btn-gold btn-lg w-full">
-          <span id="login-spin" class="spin hidden"></span><span id="login-label">Take your seat</span>
-        </button>
-      </form>
-
-      <p id="preview-link" class="hidden mt-5 text-xs text-cream-400/60 text-center">Backend not connected yet. <a class="text-gold-400 underline hover:text-gold-300" href="?preview=1">Preview with sample data</a></p>
+      <p class="text-center text-xs text-cream-400/40 mt-5">Your credentials are verified securely against the live event database.</p>
     </div>
-
-    <p class="login-foot">Your credentials are verified securely against the live event database.</p>
   </section>
 </main>
 
@@ -1066,8 +662,8 @@
 <main id="screen-welcome" hidden class="min-h-screen flex items-center justify-center p-4 py-10 login-art">
   <div class="w-full max-w-2xl">
     <div class="text-center mb-8">
-      <div class="flex justify-center mb-4 min-h-24 items-center">
-        <img src="assets/iba-finance-club-logo.png" alt="IBA Finance Club" class="h-20 w-auto" onerror="logoFallback(this, 'IBA Finance Club', 'font-display font-bold text-gold-400 tracking-wide text-sm')">
+      <div class="flex justify-center mb-4 min-h-14 items-center">
+        <img src="assets/iba-finance-club-logo.png" alt="IBA Finance Club" class="h-12 w-auto" onerror="logoFallback(this, 'IBA Finance Club', 'font-display font-bold text-gold-400 tracking-wide text-sm')">
       </div>
       <h1 class="font-display text-3xl sm:text-4xl font-bold text-cream-100">Welcome to Finfluence 2027</h1>
       <p class="italic text-gold-300 mt-1">Presented by IBA Finance Club</p>
@@ -1075,7 +671,7 @@
       <p class="mt-5 text-lg text-cream-100">Good to see you, <strong id="w-team" class="text-gold-400"></strong>.</p>
       <p class="text-sm text-cream-400/70">Team ID: <span id="w-id" class="font-mono"></span></p>
     </div>
-    <div class="panel floaty p-6 sm:p-8">
+    <div class="panel floaty p-6 sm:p-8 shadow-2xl">
       <h2 class="panel-h mb-4">How it works</h2>
       <ol id="intro-list" class="space-y-4"></ol>
       <div class="mt-8 flex flex-col-reverse sm:flex-row gap-3 sm:justify-between">
@@ -1093,11 +689,10 @@
     <div class="sidebar-brand">
       <img src="assets/jani-biryani-logo.png" alt="Jani Biryani" onerror="logoFallback(this)">
       <div class="brand-text">
-        <div class="brand-title">Finfluence <span class="brand-year">2027</span></div>
-        <div class="brand-sub">IBA FINANCE CLUB</div>
+        <div class="font-display font-bold text-sm text-cream-100 leading-tight">Finfluence 2027</div>
+        <div class="text-[10px] text-gold-400 font-semibold tracking-wider">IBA FINANCE CLUB</div>
       </div>
     </div>
-
     <nav class="sidebar-nav" id="sidebar-nav">
       <div class="nav-item active" data-section="overview">
         <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
@@ -1128,20 +723,16 @@
         <span class="nav-label">Results</span>
       </div>
     </nav>
-
-    <div class="sidebar-foot">
-      <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Collapse sidebar">
-        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-    </div>
+    <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Collapse sidebar">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
   </aside>
 
-  <!-- ================= TOPBAR (FIXED: everything inside one <header>) ================= -->
+  <!-- Topbar -->
   <header id="topbar" class="topbar">
-
     <!-- Mobile team info -->
     <div class="mobile-only items-center gap-2.5 flex-1 min-w-0">
-      <div class="relative w-9 h-9 rounded-full overflow-hidden">
+      <div class="shrink-0 w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-500 flex items-center justify-center overflow-hidden relative shadow-lg shadow-gold-500/20">
         <span id="avatar-initial" class="font-display font-bold text-white text-base">S</span>
         <img id="avatar-logo" alt="" class="absolute inset-0 w-full h-full object-cover hidden">
       </div>
@@ -1150,23 +741,20 @@
         <div id="hdr-id-mobile" class="text-[10px] text-cream-400/60 font-mono truncate leading-tight"></div>
       </div>
     </div>
-
     <!-- Desktop team info -->
     <div class="desktop-only leading-tight">
-      <div id="hdr-team" class="topbar-team"></div>
-      <div id="hdr-id" class="topbar-id"></div>
+      <div id="hdr-team" class="font-display font-semibold text-sm text-cream-100"></div>
+      <div id="hdr-id" class="text-[11px] text-cream-400/60 font-mono"></div>
     </div>
-
-    <!-- Actions: bell, timer, leaderboard, help, logout -->
-    <div class="topbar-actions">
+    <!-- Actions -->
+    <div class="ml-auto flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
       <span id="hdr-round" class="pill p-wait"></span>
-      <span class="hidden sm:inline-flex"><span id="hdr-status" class="pill p-wait"></span></span>
-
-      <span class="timer-chip desktop-only" title="Time left">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span id="hdr-status" class="pill p-wait hidden sm:inline-flex"></span>
+      <span class="hidden sm:flex items-center gap-1 text-sm text-cream-400/70" title="Time left">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         <span id="hdr-timer" class="font-mono font-bold text-cream-100">--:--</span>
       </span>
-      <span class="mobile-only items-center text-xs text-cream-400/70 mr-1">
+      <span class="sm:hidden flex items-center text-xs text-cream-400/70">
         <span id="mobile-timer" class="font-mono font-bold text-cream-100">--:--</span>
       </span>
 
@@ -1196,18 +784,15 @@
   <div class="main-wrap">
     <div id="banner" class="hidden max-w-7xl mx-auto px-4 md:px-6 mt-4"></div>
 
-    <div class="workspace">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 mt-5 grid lg:grid-cols-12 gap-5 pb-20">
 
       <!-- LEFT COLUMN -->
-      <div class="ws-left">
+      <div class="lg:col-span-4 space-y-5 order-2 lg:order-1">
 
         <section id="section-overview" data-section-panel="overview" class="space-y-5">
           <div id="tour-business" class="panel p-5">
-            <div class="panel-head">
-              <h2 class="panel-h">Your business</h2>
-              <span class="chip-live">Live</span>
-            </div>
-            <p class="text-sm text-cream-400/80 mt-1.5"><span id="b-name" class="font-semibold text-cream-100"></span> &middot; <span id="b-members" class="text-cream-400/70"></span></p>
+            <h2 class="panel-h">Your business</h2>
+            <p class="text-sm text-cream-400/80 mt-1"><span id="b-name" class="font-semibold text-cream-100"></span> &middot; <span id="b-members" class="text-cream-400/70"></span></p>
             <div id="b-tiles" class="grid grid-cols-2 gap-3 mt-4"></div>
           </div>
         </section>
@@ -1240,8 +825,7 @@
           <div id="tour-finance" class="panel p-5">
             <h2 class="panel-h">Financial performance</h2>
             <div id="f-tiles" class="grid grid-cols-2 gap-3 mt-4"></div>
-            <div id="f-chart" class="mt-5"></div>
-            <h3 class="text-[11px] uppercase tracking-widest text-cream-400/60 mt-5 mb-2 font-bold">Round history</h3>
+            <h3 class="text-xs uppercase tracking-wide text-cream-400/70 mt-5 mb-2 font-semibold">Round history</h3>
             <div id="f-hist" class="overflow-x-auto"></div>
           </div>
         </section>
@@ -1267,34 +851,28 @@
       </div>
 
       <!-- RIGHT COLUMN -->
-      <div class="ws-right">
+      <div class="lg:col-span-8 space-y-5 order-1 lg:order-2">
 
-        <!-- KPI strip -->
-        <div id="kpi-row" class="kpi-grid"></div>
-
-        <section id="tour-market" class="panel p-4 sm:p-5 overflow-hidden">
-          <div class="market-glow"></div>
-          <div class="relative">
-            <div class="flex flex-wrap items-center gap-2 justify-between">
-              <h2 class="panel-h">Market conditions</h2>
-              <div id="m-badges" class="flex gap-2 flex-wrap"></div>
-            </div>
-            <h3 id="m-name" class="font-display text-xl sm:text-2xl font-bold mt-2.5 text-cream-100"></h3>
-            <p id="m-desc" class="text-cream-400/80 text-sm mt-1.5 leading-relaxed"></p>
-            <div id="m-params" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 mt-4"></div>
-            <div class="grid sm:grid-cols-2 gap-2.5 sm:gap-3 mt-3 sm:mt-4">
-              <div class="rounded-2xl bg-emerald-400/[0.06] border border-emerald-300/20 p-3.5">
-                <div class="text-[10px] font-bold uppercase text-emerald-300 tracking-widest">Opportunities</div>
-                <p id="m-opp" class="text-sm mt-1.5 text-cream-100/85 leading-relaxed"></p>
-              </div>
-              <div class="rounded-2xl bg-red-500/[0.06] border border-red-400/25 p-3.5">
-                <div class="text-[10px] font-bold uppercase text-red-300 tracking-widest">Risks &amp; constraints</div>
-                <p id="m-risk" class="text-sm mt-1.5 text-cream-100/85 leading-relaxed"></p>
-              </div>
-            </div>
-            <div id="m-upcoming" class="hidden mt-3 text-sm rounded-2xl bg-sky-400/10 border border-sky-300/25 p-3.5"></div>
-            <div id="m-crisis" class="hidden mt-3 rounded-2xl bg-red-500/10 border border-red-400/40 p-4 crisis-border"></div>
+        <section id="tour-market" class="panel p-4 sm:p-5">
+          <div class="flex flex-wrap items-center gap-2 justify-between">
+            <h2 class="panel-h">Market conditions</h2>
+            <div id="m-badges" class="flex gap-2 flex-wrap"></div>
           </div>
+          <h3 id="m-name" class="font-display text-lg sm:text-xl font-bold mt-2 text-cream-100"></h3>
+          <p id="m-desc" class="text-cream-400/80 text-sm mt-1 leading-relaxed"></p>
+          <div id="m-params" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 mt-4"></div>
+          <div class="grid sm:grid-cols-2 gap-2.5 sm:gap-3 mt-3 sm:mt-4">
+            <div class="rounded-xl bg-emerald-400/5 border border-emerald-300/15 p-3">
+              <div class="text-[11px] font-bold uppercase text-emerald-300 tracking-wide">Opportunities</div>
+              <p id="m-opp" class="text-sm mt-1 text-cream-100/85 leading-relaxed"></p>
+            </div>
+            <div class="rounded-xl bg-red-500/5 border border-red-400/20 p-3">
+              <div class="text-[11px] font-bold uppercase text-red-300 tracking-wide">Risks &amp; constraints</div>
+              <p id="m-risk" class="text-sm mt-1 text-cream-100/85 leading-relaxed"></p>
+            </div>
+          </div>
+          <div id="m-upcoming" class="hidden mt-3 text-sm rounded-xl bg-sky-400/10 border border-sky-300/25 p-3"></div>
+          <div id="m-crisis" class="hidden mt-3 rounded-xl bg-red-500/10 border border-red-400/40 p-4 crisis-border"></div>
         </section>
 
         <section id="tour-decisions" class="panel p-4 sm:p-5">
@@ -1307,16 +885,16 @@
 
         <section id="tour-submit" class="panel p-4 sm:p-5">
           <h2 class="panel-h">Cost check &amp; submission</h2>
-          <div class="grid md:grid-cols-2 gap-4 sm:gap-6 mt-3.5">
+          <div class="grid md:grid-cols-2 gap-4 sm:gap-5 mt-3">
             <div>
               <div id="c-list" class="text-sm space-y-1"></div>
               <div id="c-msgs" class="mt-3 space-y-1.5 text-xs"></div>
             </div>
             <div class="flex flex-col justify-between gap-4">
               <div>
-                <div class="text-[10px] uppercase tracking-widest text-cream-400/60 font-bold">Submission status</div>
+                <div class="text-[11px] uppercase tracking-wide text-cream-400/70 font-semibold">Submission status</div>
                 <div id="s-status" class="mt-1 font-semibold"></div>
-                <div id="s-sub" class="text-xs text-cream-400/70 mt-1.5 leading-relaxed"></div>
+                <div id="s-sub" class="text-xs text-cream-400/70 mt-1 leading-relaxed"></div>
               </div>
               <div class="flex flex-col sm:flex-row gap-2.5">
                 <button id="btn-draft" class="btn btn-ghost flex-1 !py-3">Save draft</button>
@@ -1462,31 +1040,6 @@ function splashFallback(img, label, kind) {
   img.replaceWith(s);
 }
 
-/* Tiny inline sparkline (used by KPI cards) */
-function sparkline(values, color = '#ff6a1a') {
-  const vals = (values || []).map(Number).filter(v => isFinite(v));
-  if (!vals.length) return '<div class="spark-empty"></div>';
-  if (vals.length === 1) vals.push(vals[0]);
-  const w = 120, h = 34, pad = 3;
-  const min = Math.min(...vals), max = Math.max(...vals);
-  const span = (max - min) || 1;
-  const pts = vals.map((v, i) => [
-    pad + i * (w - pad * 2) / (vals.length - 1),
-    h - pad - ((v - min) / span) * (h - pad * 2)
-  ]);
-  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
-  const area = `${d} L ${pts[pts.length - 1][0].toFixed(1)} ${h} L ${pts[0][0].toFixed(1)} ${h} Z`;
-  const id = 'sg' + Math.random().toString(36).slice(2, 8);
-  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${color}" stop-opacity=".38"/>
-      <stop offset="100%" stop-color="${color}" stop-opacity="0"/>
-    </linearGradient></defs>
-    <path d="${area}" fill="url(#${id})"/>
-    <path d="${d}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>`;
-}
-
 function toast(msg, kind = 'info') {
   const t = document.createElement('div');
   t.className = 'toast ' + kind; t.textContent = msg;
@@ -1564,19 +1117,6 @@ function setLoginLoading(on) {
   $('#login-label').textContent = on ? 'Verifying' : 'Take your seat';
 }
 
-/* password visibility toggle (presentation only) */
-(() => {
-  const btn = $('#pw-toggle'), pw = $('#password');
-  if (!btn || !pw) return;
-  btn.addEventListener('click', () => {
-    const reveal = pw.type === 'password';
-    pw.type = reveal ? 'text' : 'password';
-    btn.classList.toggle('on', reveal);
-    btn.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
-    pw.focus();
-  });
-})();
-
 $('#login-form').addEventListener('submit', async e => {
   e.preventDefault();
   $('#login-error').classList.add('hidden');
@@ -1593,12 +1133,9 @@ $('#login-form').addEventListener('submit', async e => {
   openWelcome();
 });
 
-$('#btn-logout').addEventListener('click', doLogout);
-async function doLogout() {
-  stopLoops(); try { await api('logout'); } catch {}
-  localStorage.removeItem(SESSION_KEY); S.state = null; Notifications.clear();
-  closeSheet(); showScreen('login');
-}
+$('#btn-logout').addEventListener('click', async () => {
+  stopLoops(); await api('logout'); localStorage.removeItem(SESSION_KEY); S.state = null; Notifications.clear(); showScreen('login');
+});
 
 /* ===========================================================
    onboarding.js — welcome + walkthrough
@@ -1612,7 +1149,7 @@ const INTRO = [
   ["Compete to win", "Victory goes to teams who perform across the whole game, not just chase one big number."]
 ];
 $('#intro-list').innerHTML = INTRO.map((p, i) => `
-  <li class="flex gap-3"><span class="shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-gold-400 to-gold-500 text-white font-bold text-sm flex items-center justify-center shadow-lg shadow-gold-500/25">${i + 1}</span>
+  <li class="flex gap-3"><span class="shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-gold-400 to-gold-500 text-white font-bold text-sm flex items-center justify-center shadow-lg shadow-gold-500/20">${i + 1}</span>
   <p class="text-sm leading-snug"><strong class="text-cream-100">${p[0]}:</strong> <span class="text-cream-400/70">${p[1]}</span></p></li>`).join('');
 
 function openWelcome() {
@@ -1623,7 +1160,6 @@ function openWelcome() {
 $('#w-skip').addEventListener('click', () => { localStorage.setItem(tourKey(), '1'); showScreen('app'); });
 $('#w-continue').addEventListener('click', () => { showScreen('app'); setTimeout(() => startTour(), 150); });
 $('#btn-help').addEventListener('click', () => startTour());
-$('#sheet-help').addEventListener('click', () => { closeSheet(); startTour(); });
 
 const STEPS = [
   { sel: '#tour-business', section: 'overview', title: 'Your Business', text: 'This is your team snapshot. Stock on hand, product quality, reputation, and your share of the market.' },
@@ -1675,7 +1211,7 @@ addEventListener('keydown', e => { if (tourOn && e.key === 'Escape') endTour(); 
 /* ===========================================================
    simulation.js — workspace
    =========================================================== */
-const S = { state: null, dec: {}, dirty: false, offset: 0, sig: '', scenVersion: null, timers: [], locking: false, busy: false, activeSection: 'overview' };
+const S = { state: null, dec: {}, dirty: false, preview: null, offset: 0, sig: '', scenVersion: null, previewSeq: 0, timers: [], locking: false, busy: false, activeSection: 'overview' };
 
 const FIELDS = [
   { k: 'price', lim: 'price', label: 'Selling price per plate', unit: '₹', step: 5, help: 'What a customer pays for one plate. Customers compare you with competitors, so a very high price loses demand.' },
@@ -1706,13 +1242,14 @@ function applyState(s, first) {
   const sig = [s.round.number, s.crisis?.id || '', JSON.stringify(s.limits)].join('|');
   if (first || roundChanged) { S.dec = initialDecision(s); S.dirty = false; }
   else if (!S.dirty && s.decision) S.dec = { ...S.dec, ...decisionFields(s.decision) };
-  renderHeader(); renderBusiness(); renderFinance(); renderKpi(); renderFinanceChart(); renderMarket(); renderBanner(); renderSectionContent();
+  renderHeader(); renderBusiness(); renderFinance(); renderMarket(); renderBanner(); renderSectionContent();
   if (sig !== S.sig || first || roundChanged) { S.sig = sig; renderDecisions(); }
   syncInputs(); renderSubmission();
   if (prev && S.scenVersion && S.scenVersion !== s.scenario.version) {
     toast('Market conditions were updated. Review the scenario.', 'info');
     Notifications.add('Market Update', 'Market conditions changed. Review the new scenario parameters.', 'warn');
     $('#tour-market').classList.remove('flash'); void $('#tour-market').offsetWidth; $('#tour-market').classList.add('flash');
+    queuePreview();
   }
   if (prev && roundChanged) {
     toast(`Round ${s.round.number} is live. Make your move.`, 'ok');
@@ -1740,7 +1277,7 @@ function applyState(s, first) {
     });
   }
   S.scenVersion = s.scenario.version;
-  if (first || roundChanged) renderDecisions();
+  if (first || roundChanged || !S.preview) queuePreview();
   $('#btn-board').classList.toggle('hidden', !s.leaderboardVisible);
   const sheetLB = $('#sheet-leaderboard'); if (sheetLB) sheetLB.style.display = s.leaderboardVisible ? 'flex' : 'none';
 }
@@ -1750,26 +1287,8 @@ function initialDecision(s) {
   if (s.decision) return decisionFields(s.decision);
   const h = s.history[s.history.length - 1], L = s.limits;
   if (h) return { price: h.price, staff: h.staff, production: h.production, marketing: h.marketing, training: h.training, qualityTier: h.qualityTier, crisisResponse: '' };
-  return { price: Math.round((s.scenario.params.competitorPrice) / 5) * 5, staff: Math.max(limitOf(L, 'staff').min, 8), production: 400, marketing: 5000, training: 2000, qualityTier: 2, crisisResponse: '' };
+  return { price: Math.round((s.scenario.params.competitorPrice) / 5) * 5, staff: Math.max(L.staffMin, 8), production: 400, marketing: 5000, training: 2000, qualityTier: 2, crisisResponse: '' };
 }
-
-/* ---- limits helper (handles both {min,max} and xxxMin/xxxMax shapes) ---- */
-function limitOf(L, key) {
-  const v = L?.[key];
-  if (v && typeof v === 'object') return { min: Number(v.min) || 0, max: Number(v.max) || 0 };
-  const min = L?.[key + 'Min'] ?? L?.[key + 'min'];
-  const max = L?.[key + 'Max'] ?? L?.[key + 'max'];
-  return { min: min != null ? Number(min) : 0, max: max != null ? Number(max) : 0 };
-}
-
-/* ---- quality tiers ---- */
-const TIER_FALLBACK = [
-  { id: 1, name: 'Basic',    multiplier: 1.00, cost: 0 },
-  { id: 2, name: 'Standard', multiplier: 1.15, cost: 15 },
-  { id: 3, name: 'Premium',  multiplier: 1.30, cost: 35 }
-];
-function tiersOf(s) { return (s && (s.tiers || s.limits?.tiers)) || TIER_FALLBACK; }
-function tierById(s, id) { const t = tiersOf(s); return t.find(x => Number(x.id) === Number(id)) || t[0]; }
 
 /* ---- header / status ---- */
 const STATUS = { OPEN: ['Open', 'p-open'], LOCKED: ['Locked', 'p-locked'], PROCESSED: ['Results', 'p-done'], UPCOMING: ['Upcoming', 'p-wait'] };
@@ -1814,7 +1333,7 @@ function renderBanner() {
   else if (s.round.status === 'PROCESSED') html = ['bg-sky-400/10 border-sky-300/40 text-sky-100', `Round ${s.round.number} results are in. Check your financial performance, then wait for the next round to open.`];
   else if (s.round.status === 'UPCOMING') html = ['bg-slate-400/10 border-slate-300/30 text-slate-200', `Round ${s.round.number} has not started yet. Study the market while you wait.`];
   b.className = html ? `max-w-7xl mx-auto px-4 md:px-6 mt-4` : 'hidden';
-  b.innerHTML = html ? `<div class="rounded-2xl border px-4 py-3 text-sm ${html[0]}">${html[1]}</div>` : '';
+  b.innerHTML = html ? `<div class="rounded-xl border px-4 py-3 text-sm ${html[0]}">${html[1]}</div>` : '';
 }
 
 /* ---- business + finance ---- */
@@ -1841,62 +1360,6 @@ function renderFinance() {
   $('#f-hist').innerHTML = h.length ? `<table class="hist"><thead><tr><th>Rnd</th><th>Sold / Demand</th><th>Revenue</th><th>Costs</th><th>Profit</th><th>Share</th></tr></thead><tbody>` +
     h.slice().reverse().map(r => `<tr><td>${r.round}${r.auto ? ' <span title="Previous decision was repeated" class="text-orange-400">*</span>' : ''}</td><td>${num(r.sold)} / ${num(r.demand)}</td><td>${inr(r.revenue)}</td><td>${inr(r.costs)}</td><td class="${signCls(r.profit)}">${inr(r.profit)}</td><td>${r.marketShare.toFixed(1)}%</td></tr>`).join('') +
     `</tbody></table>` : `<p class="text-sm text-cream-400/60">Your results will appear here after the first round is processed.</p>`;
-}
-
-/* ---- KPI strip (dashboard) ---- */
-function renderKpi() {
-  const el = $('#kpi-row'); if (!el || !S.state) return;
-  const s = S.state, m = s.metrics, h = s.history || [];
-  const rev = h.map(r => r.revenue), prof = h.map(r => r.profit);
-  const base = (Number(m.cash) || 0) - (Number(m.cumProfit) || 0);
-  let run = 0;
-  const cashSeries = h.map(r => (run += Number(r.profit) || 0) + base);
-
-  el.innerHTML = `
-    <div class="kpi">
-      <div class="kpi-head"><span class="kpi-label">Revenue</span><span class="kpi-tag">R${s.round.number}</span></div>
-      <div class="kpi-value">${inr(m.lastRevenue)}</div>
-      <div class="kpi-sub">Last round</div>
-      ${sparkline(rev, '#ff8a4c')}
-    </div>
-    <div class="kpi">
-      <div class="kpi-head"><span class="kpi-label">Profit</span><span class="kpi-tag ${m.lastProfit >= 0 ? 'up' : 'down'}">${m.lastProfit >= 0 ? '▲' : '▼'}</span></div>
-      <div class="kpi-value ${m.lastProfit >= 0 ? '' : 'neg'}">${inr(m.lastProfit)}</div>
-      <div class="kpi-sub">Total <span class="${signCls(m.cumProfit)}">${inr(m.cumProfit)}</span></div>
-      ${sparkline(prof, '#ffb347')}
-    </div>
-    <div class="kpi">
-      <div class="kpi-head"><span class="kpi-label">Cash balance</span><span class="kpi-tag">₹</span></div>
-      <div class="kpi-value">${inr(m.cash)}</div>
-      <div class="kpi-sub">Available to spend</div>
-      ${sparkline(cashSeries, '#34d399')}
-    </div>`;
-}
-
-/* ---- performance chart ---- */
-function renderFinanceChart() {
-  const el = $('#f-chart'); if (!el || !S.state) return;
-  const h = S.state.history || [];
-  if (!h.length) { el.innerHTML = '<p class="text-xs text-cream-400/50">Your performance chart appears after the first round is processed.</p>'; return; }
-  const rows = h.slice(-6);
-  const max = Math.max(...rows.map(r => Math.max(r.revenue, r.costs, Math.abs(r.profit))), 1);
-  el.innerHTML = `
-    <div class="chart-legend">
-      <span><i class="rev"></i>Revenue</span>
-      <span><i class="cost"></i>Costs</span>
-      <span><i class="pro"></i>Profit</span>
-    </div>
-    <div class="chart-bars">
-      ${rows.map(r => `
-        <div class="chart-col" title="Round ${r.round} · Revenue ${inr(r.revenue)} · Costs ${inr(r.costs)} · Profit ${inr(r.profit)}">
-          <div class="chart-group">
-            <div class="chart-bar rev" style="height:${(r.revenue / max * 100).toFixed(1)}%"></div>
-            <div class="chart-bar cost" style="height:${(r.costs / max * 100).toFixed(1)}%"></div>
-            <div class="chart-bar pro ${r.profit < 0 ? 'neg' : ''}" style="height:${(Math.abs(r.profit) / max * 100).toFixed(1)}%"></div>
-          </div>
-          <span class="chart-x">R${r.round}</span>
-        </div>`).join('')}
-    </div>`;
 }
 
 /* ---- market ---- */
@@ -1926,476 +1389,500 @@ function renderMarket() {
   } else cr.classList.add('hidden');
 
   const ms = $('#m-market-summary');
-  if (ms) ms.innerHTML =
-    `<div class="flex justify-between gap-3"><span class="text-cream-400/70">Scenario</span><span class="font-semibold text-cream-100">${esc(sc.name)}</span></div>` +
-    `<div class="flex justify-between gap-3"><span class="text-cream-400/70">Difficulty</span><span class="font-semibold text-cream-100 capitalize">${esc(sc.difficulty)}</span></div>` +
-    `<div class="flex justify-between gap-3"><span class="text-cream-400/70">Demand multiplier</span><span class="font-semibold text-cream-100">×${P.demandMultiplier}</span></div>` +
-    `<div class="flex justify-between gap-3"><span class="text-cream-400/70">Competitor price</span><span class="font-semibold text-cream-100">${inr(P.competitorPrice)}</span></div>` +
-    `<div class="flex justify-between gap-3"><span class="text-cream-400/70">Active since</span><span class="font-semibold text-cream-100">Round ${sc.effectiveRound}</span></div>`;
+  if (ms) ms.innerHTML = `
+    <div class="flex justify-between"><span class="text-cream-400/70">Scenario</span><span class="font-semibold text-cream-100">${esc(sc.name)}</span></div>
+    <div class="flex justify-between"><span class="text-cream-400/70">Difficulty</span><span class="font-semibold text-cream-100 capitalize">${esc(sc.difficulty)}</span></div>
+    <div class="flex justify-between"><span class="text-cream-400/70">Demand</span><span class="font-semibold text-cream-100">×${P.demandMultiplier}</span></div>
+    <div class="flex justify-between"><span class="text-cream-400/70">Competitor price</span><span class="font-semibold text-cream-100">${inr(P.competitorPrice)}</span></div>
+    <div class="flex justify-between"><span class="text-cream-400/70">Ingredient cost</span><span class="font-semibold text-cream-100">${inr(P.rawMaterialCost)}</span></div>
+    ${s.crisis ? `<div class="mt-2 rounded-lg bg-red-500/10 border border-red-400/30 p-2 text-xs text-red-300 font-semibold">⚠ ${esc(s.crisis.title)}</div>` : ''}
+  `;
 }
 
 /* ---- decisions ---- */
-function fieldCard(f) {
-  const s = S.state, L = s.limits, d = S.dec;
-  const l = limitOf(L, f.lim);
-  const disabled = s.round.status !== 'OPEN';
-  const val = d[f.k] ?? l.min;
-  return `
-  <div class="dcard" data-card="${f.k}">
-    <div class="flex items-start justify-between gap-2">
-      <div>
-        <div class="dlabel">${f.label}</div>
-        <div class="dhelp">${f.help}</div>
-      </div>
-      <span class="lim">${num(l.min)}–${num(l.max)}</span>
-    </div>
-    <div class="flex items-center gap-3">
-      <div class="numwrap">
-        ${f.unit === '₹' ? '<span>₹</span>' : ''}
-        <input type="number" id="in-${f.k}" data-field="${f.k}" value="${esc(val)}" min="${l.min}" max="${l.max}" step="${f.step}" ${disabled ? 'disabled' : ''}>
-        ${f.unit !== '₹' ? `<span>${f.unit}</span>` : ''}
-      </div>
-      <input type="range" id="rg-${f.k}" data-range="${f.k}" min="${l.min}" max="${l.max}" step="${f.step}" value="${esc(val)}" ${disabled ? 'disabled' : ''}>
-    </div>
-    <div class="cons" data-cons="${f.k}"></div>
-    <div class="err hidden" data-err="${f.k}"></div>
-  </div>`;
+function canEdit() {
+  const s = S.state; if (!s || s.round.status !== 'OPEN') return false;
+  return !(s.decision?.status === 'SUBMITTED' && !s.round.allowEdit);
 }
+function fmtLim(f, L) { const u = f.unit === '₹' ? '₹' : ''; const sfx = f.unit === '₹' ? '' : ' ' + f.unit; return `${u}${num(L[f.lim + 'Min'])}${sfx} to ${u}${num(L[f.lim + 'Max'])}${sfx}`; }
 function renderDecisions() {
-  const s = S.state; if (!s) return;
-  const grid = $('#d-grid'); if (!grid) return;
-  const disabled = s.round.status !== 'OPEN';
-  let html = FIELDS.map(fieldCard).join('');
-
-  const tiers = tiersOf(s);
-  html += `
-  <div class="dcard" data-card="qualityTier">
-    <div class="dlabel">Ingredient quality</div>
-    <div class="dhelp">Better ingredients lift quality and demand, but raise your cost per plate.</div>
-    <div class="grid grid-cols-3 gap-2">
-      ${tiers.map(t => `
-        <button type="button" class="tier ${Number(S.dec.qualityTier) === Number(t.id) ? 'sel' : ''}" data-tier="${t.id}" ${disabled ? 'disabled' : ''}>
-          <div class="font-semibold text-sm text-cream-100">${esc(t.name)}</div>
-          <div class="text-[11px] text-cream-400/70 mt-0.5">×${t.multiplier}${t.cost ? ' · +' + inr(t.cost) : ''}</div>
-        </button>`).join('')}
-    </div>
-    <div class="err hidden" data-err="qualityTier"></div>
-  </div>`;
-
-  if (s.crisis) {
-    const opts = s.crisis.options || s.crisis.responses || [];
-    html += `
-    <div class="dcard has-err" data-card="crisisResponse" style="grid-column:1/-1">
-      <div class="dlabel text-red-200">Crisis response: ${esc(s.crisis.title)}</div>
-      <div class="dhelp">${esc(s.crisis.description)}</div>
-      <div class="grid sm:grid-cols-2 gap-2">
-        ${opts.length ? opts.map(o => {
-          const id = typeof o === 'string' ? o : o.id;
-          const label = typeof o === 'string' ? o : (o.label || o.name || o.id);
-          const note = typeof o === 'string' ? '' : (o.note || o.description || '');
-          return `<button type="button" class="resp ${S.dec.crisisResponse === id ? 'sel' : ''}" data-resp="${esc(id)}" ${disabled ? 'disabled' : ''}>
-            <div class="font-semibold text-sm text-cream-100">${esc(label)}</div>
-            ${note ? `<div class="text-[11px] text-cream-400/70 mt-0.5">${esc(note)}</div>` : ''}
-          </button>`;
-        }).join('') : '<div class="text-sm text-cream-400/60">No response options published.</div>'}
+  const s = S.state, L = s.limits, P = s.scenario.params;
+  let html = FIELDS.map(f => {
+    const min = L[f.lim + 'Min'], max = L[f.lim + 'Max'];
+    return `<div class="dcard" data-f="${f.k}">
+      <div class="flex justify-between gap-2 items-start"><label for="n-${f.k}" class="dlabel">${f.label}</label><span class="lim">${fmtLim(f, L)}</span></div>
+      <p class="dhelp">${f.help}</p>
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <input type="range" id="r-${f.k}" min="${min}" max="${max}" step="${f.step}" aria-label="${f.label}">
+        <div class="numwrap">${f.unit === '₹' ? '<span>₹</span>' : ''}<input type="number" id="n-${f.k}" min="${min}" max="${max}" step="1" inputmode="numeric">${f.unit !== '₹' ? `<span>${f.unit}</span>` : ''}</div>
       </div>
-      <div class="err hidden" data-err="crisisResponse"></div>
-    </div>`;
-  }
-  grid.innerHTML = html;
-}
-
-/* input wiring (delegated) */
-$('#d-grid').addEventListener('input', e => {
-  const t = e.target;
-  if (t.dataset.field) {
-    const k = t.dataset.field;
-    S.dec[k] = Number(t.value) || 0; S.dirty = true;
-    const rg = $('#rg-' + k); if (rg) rg.value = S.dec[k];
-    renderSubmission();
-  } else if (t.dataset.range) {
-    const k = t.dataset.range;
-    S.dec[k] = Number(t.value) || 0; S.dirty = true;
-    const inp = $('#in-' + k); if (inp) inp.value = S.dec[k];
-    renderSubmission();
-  }
-});
-$('#d-grid').addEventListener('click', e => {
-  const tier = e.target.closest('[data-tier]');
-  if (tier && !tier.disabled) { S.dec.qualityTier = Number(tier.dataset.tier); S.dirty = true; $$('#d-grid [data-tier]').forEach(b => b.classList.toggle('sel', b === tier)); renderSubmission(); return; }
-  const resp = e.target.closest('[data-resp]');
-  if (resp && !resp.disabled) { S.dec.crisisResponse = resp.dataset.resp; S.dirty = true; $$('#d-grid [data-resp]').forEach(b => b.classList.toggle('sel', b === resp)); renderSubmission(); }
-});
-
-function syncInputs() {
-  const s = S.state; if (!s) return;
-  const disabled = s.round.status !== 'OPEN';
-  FIELDS.forEach(f => {
-    const inp = $('#in-' + f.k), rg = $('#rg-' + f.k);
-    const l = limitOf(s.limits, f.lim);
-    if (inp) { inp.value = S.dec[f.k] ?? ''; inp.disabled = disabled; inp.min = l.min; inp.max = l.max; }
-    if (rg) { rg.value = S.dec[f.k] ?? l.min; rg.disabled = disabled; rg.min = l.min; rg.max = l.max; }
-  });
-  $$('#d-grid [data-tier]').forEach(b => b.disabled = disabled);
-  $$('#d-grid [data-resp]').forEach(b => b.disabled = disabled);
-}
-
-/* ---- cost estimate + validation ---- */
-function estimate() {
-  const s = S.state, d = S.dec, P = s.scenario.params;
-  const tier = tierById(s, d.qualityTier);
-  const unit = (Number(P.rawMaterialCost) || 0) * (Number(tier.multiplier) || 1) + (Number(tier.cost) || 0);
-  const items = [
-    { label: `Ingredients · ${num(d.production)} × ${inr(unit)}`, amount: (Number(d.production) || 0) * unit },
-    { label: `Wages · ${num(d.staff)} staff × ${inr(P.wageCost)}`, amount: (Number(d.staff) || 0) * (Number(P.wageCost) || 0) },
-    { label: 'Fixed costs', amount: Number(P.fixedCost) || 0 },
-    { label: 'Marketing', amount: Number(d.marketing) || 0 },
-    { label: 'Training & hygiene', amount: Number(d.training) || 0 }
-  ];
-  return { items, total: items.reduce((a, b) => a + b.amount, 0) };
-}
-function validate() {
-  const s = S.state, L = s.limits, d = S.dec, errs = {};
-  FIELDS.forEach(f => {
-    const l = limitOf(L, f.lim);
-    const v = Number(d[f.k]);
-    if (!isFinite(v)) errs[f.k] = 'Enter a number.';
-    else if (l.max && (v < l.min || v > l.max)) errs[f.k] = `Must be between ${num(l.min)} and ${num(l.max)}.`;
-  });
+      <div class="cons" id="c-${f.k}"></div><div class="err" id="e-${f.k}"></div></div>`;
+  }).join('');
+  html += `<div class="dcard md:col-span-2" data-f="qualityTier">
+    <div class="flex justify-between gap-2 items-start"><span class="dlabel">Ingredient quality</span><span class="lim">Tier 1 to 5</span></div>
+    <p class="dhelp">Better ingredients cost more per plate but raise product quality, which attracts customers and builds reputation.</p>
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="tiers">${L.tiers.map(t => `<button type="button" class="tier" data-tier="${t.tier}"><div class="font-bold text-sm text-cream-100">${t.tier}. ${esc(t.name)}</div><div class="text-[11px] text-cream-400/60">Quality ${t.qualityPoints}</div><div class="text-[11px] text-gold-400 font-semibold mt-0.5">${inr(P.rawMaterialCost * t.costMultiplier)} / plate</div></button>`).join('')}</div>
+    <div class="err" id="e-qualityTier"></div></div>`;
   if (s.crisis) {
-    const opts = s.crisis.options || s.crisis.responses || [];
-    if (opts.length && !d.crisisResponse) errs.crisisResponse = 'Choose a response.';
+    html += `<div class="dcard md:col-span-2" data-f="crisisResponse" style="border-color:rgba(230,57,0,.45)">
+      <div class="flex justify-between gap-2 items-start"><span class="dlabel text-red-300">Crisis response: ${esc(s.crisis.title)}</span><span class="lim">Required</span></div>
+      <p class="dhelp">${esc(s.crisis.description)} Each response has a different cost and effect on customers and reputation.</p>
+      <div class="grid sm:grid-cols-3 gap-2" id="resps">${s.crisis.responses.map(r => `<button type="button" class="resp" data-resp="${esc(r.id)}"><div class="font-bold text-sm text-cream-100">${esc(r.label)}</div><div class="text-[11px] text-cream-400/70 mt-0.5">${esc(r.description)}</div><div class="text-[11px] text-gold-400 font-semibold mt-1">Cost: ${inr(r.cost)}</div></button>`).join('')}</div>
+      <div class="err" id="e-crisisResponse"></div></div>`;
   }
-  const total = estimate().total;
-  const cash = Number(s.metrics.cash) || 0;
-  if (total > cash) errs._cash = `Total spend ${inr(total)} exceeds your available cash of ${inr(cash)}.`;
-  return errs;
+  $('#d-grid').innerHTML = html;
+  FIELDS.forEach(f => {
+    const r = $('#r-' + f.k), n = $('#n-' + f.k);
+    r.addEventListener('input', () => setField(f.k, r.value, 'range'));
+    n.addEventListener('input', () => setField(f.k, n.value, 'num'));
+    n.addEventListener('blur', () => syncInputs());
+  });
+  $('#tiers').addEventListener('click', e => { const b = e.target.closest('.tier'); if (b && canEdit()) setField('qualityTier', Number(b.dataset.tier)); });
+  const rs = $('#resps'); if (rs) rs.addEventListener('click', e => { const b = e.target.closest('.resp'); if (b && canEdit()) setField('crisisResponse', b.dataset.resp); });
+}
+function setField(k, v, from) {
+  S.dec[k] = (k === 'crisisResponse') ? v : (v === '' ? '' : Number(v));
+  S.dirty = true;
+  syncInputs(from, k); renderSubmission(); queuePreview(); renderSectionContent();
+}
+function syncInputs(skip, skipKey) {
+  const s = S.state; if (!s || !$('#d-grid').children.length) return;
+  const edit = canEdit();
+  FIELDS.forEach(f => {
+    const r = $('#r-' + f.k), n = $('#n-' + f.k); if (!r) return;
+    const v = S.dec[f.k];
+    if (!(skipKey === f.k && skip === 'num') && document.activeElement !== n) n.value = v;
+    if (!(skipKey === f.k && skip === 'range')) r.value = v === '' ? 0 : v;
+    r.disabled = n.disabled = !edit;
+  });
+  $$('.tier').forEach(b => { b.classList.toggle('sel', Number(b.dataset.tier) === S.dec.qualityTier); b.disabled = !edit; });
+  $$('.resp').forEach(b => { b.classList.toggle('sel', b.dataset.resp === S.dec.crisisResponse); b.disabled = !edit; });
+}
+
+/* ---- server-side cost preview ---- */
+let previewTimer;
+function queuePreview() { clearTimeout(previewTimer); previewTimer = setTimeout(runPreview, 350); }
+async function runPreview() {
+  const seq = ++S.previewSeq;
+  const r = await api('previewDecision', S.dec);
+  if (seq !== S.previewSeq) return;
+  S.preview = r.success ? r.data : null;
+  renderConsequences(); renderSubmission();
+}
+function renderConsequences() {
+  const s = S.state, p = S.preview, P = s.scenario.params, c = p?.costs;
+  $$('.dcard').forEach(d => d.classList.remove('has-err'));
+  $$('.err').forEach(e => e.textContent = '');
+  (p?.errors || []).forEach(er => { const e = $('#e-' + er.field); if (e) { e.textContent = er.message; e.closest('.dcard')?.classList.add('has-err'); } });
+  const set = (k, t) => { const el = $('#c-' + k); if (el) el.innerHTML = t; };
+  const pr = Number(S.dec.price);
+  if (isFinite(pr) && pr > 0) { const diff = Math.round((pr / P.competitorPrice - 1) * 100); set('price', `Competitors charge about ${inr(P.competitorPrice)}. You are ${Math.abs(diff)}% ${diff >= 0 ? 'above' : 'below'}.`); }
+  if (!c) { ['staff', 'production', 'marketing', 'training'].forEach(k => set(k, '')); return; }
+  set('staff', `Wages: <strong class="text-cream-100">${inr(c.wages)}</strong> &middot; Capacity: <strong class="text-cream-100">${num(c.capacity)}</strong> plates`);
+  set('production', `Cooking <strong class="text-cream-100">${num(c.production)}</strong> plates &middot; Ingredients: <strong class="text-cream-100">${inr(c.ingredients)}</strong> (${inr(c.costPerPlate)}/plate)`);
+  set('marketing', `Costs <strong class="text-cream-100">${inr(c.marketing)}</strong> this round`);
+  set('training', `Costs <strong class="text-cream-100">${inr(c.training)}</strong> &middot; adds quality over time`);
 }
 
 /* ---- submission panel ---- */
 function renderSubmission() {
   const s = S.state; if (!s) return;
-  const est = estimate(), errs = validate();
-  const cash = Number(s.metrics.cash) || 0;
-  $('#c-list').innerHTML = est.items.map(i =>
-    `<div class="flex justify-between gap-3"><span class="text-cream-400/70">${esc(i.label)}</span><span class="font-semibold text-cream-100">${inr(i.amount)}</span></div>`
-  ).join('') + `<div class="flex justify-between gap-3 pt-2 mt-2 border-t border-white/10"><span class="font-semibold text-cream-100">Total spend</span><span class="font-bold ${est.total > cash ? 'neg' : 'text-gold-400'}">${inr(est.total)}</span></div>`
-    + `<div class="flex justify-between gap-3"><span class="text-cream-400/70">Cash available</span><span class="font-semibold text-cream-100">${inr(cash)}</span></div>`;
-
+  const p = S.preview, c = p?.costs, d = s.decision;
+  const row = (l, v, b) => `<div class="flex justify-between ${b ? 'border-t border-white/10 pt-1.5 mt-1.5 font-bold text-base' : ''}"><span class="${b ? '' : 'text-cream-400/70'}">${l}</span><span class="text-cream-100">${v}</span></div>`;
+  $('#c-list').innerHTML = c
+    ? row('Ingredients', inr(c.ingredients)) + row('Wages', inr(c.wages)) + row('Marketing', inr(c.marketing)) + row('Training', inr(c.training)) + row('Fixed costs', inr(c.fixed)) + (c.crisis ? row('Crisis response', inr(c.crisis)) : '') +
+      row('Total spending', inr(c.total), true) + row('Cash available', inr(p.cash)) + row('Cash after', `<span class="${signCls(p.cashAfter)}">${inr(p.cashAfter)}</span>`)
+    : `<p class="text-cream-400/60">Fill in valid decisions to see your costs.</p>`;
   const msgs = [];
-  Object.entries(errs).forEach(([k, v]) => msgs.push(`<div class="text-red-300">• ${esc(v)}</div>`));
-  if (!msgs.length) msgs.push(`<div class="text-emerald-300">• All checks passed.</div>`);
+  (p?.errors || []).forEach(e => msgs.push(`<div class="text-red-300 font-medium">&#10007; ${esc(e.message)}</div>`));
+  (p?.warnings || []).forEach(w => msgs.push(`<div class="text-amber-300 font-medium">&#9888; ${esc(w)}</div>`));
   $('#c-msgs').innerHTML = msgs.join('');
-
-  FIELDS.forEach(f => {
-    const card = $(`[data-card="${f.k}"]`), err = $(`[data-err="${f.k}"]`);
-    if (!card || !err) return;
-    card.classList.toggle('has-err', !!errs[f.k]);
-    err.classList.toggle('hidden', !errs[f.k]);
-    err.textContent = errs[f.k] || '';
-  });
-  const ce = $('[data-err="crisisResponse"]'), cc = $('[data-card="crisisResponse"]');
-  if (ce && cc) { ce.classList.toggle('hidden', !errs.crisisResponse); ce.textContent = errs.crisisResponse || ''; cc.classList.toggle('has-err', !!errs.crisisResponse); }
-
-  const open = s.round.status === 'OPEN';
-  const st = s.decision?.status;
-  const statusEl = $('#s-status');
-  if (!open) { statusEl.className = 'mt-1 font-semibold text-orange-300'; statusEl.textContent = 'Round closed'; }
-  else if (st === 'SUBMITTED') { statusEl.className = 'mt-1 font-semibold text-emerald-300'; statusEl.textContent = 'Submitted'; }
-  else if (st === 'DRAFT') { statusEl.className = 'mt-1 font-semibold text-amber-300'; statusEl.textContent = 'Draft saved'; }
-  else { statusEl.className = 'mt-1 font-semibold text-cream-300'; statusEl.textContent = 'Not submitted'; }
-
-  $('#s-sub').textContent = open
-    ? (S.dirty ? 'You have unsaved changes.' : 'Your decisions are up to date.')
-    : 'Decisions can no longer be changed for this round.';
-
-  const bad = Object.keys(errs).length > 0;
-  $('#btn-submit').disabled = !open || bad || S.busy;
-  $('#btn-draft').disabled = !open || S.busy;
+  const open = s.round.status === 'OPEN', sub = d?.status === 'SUBMITTED';
+  let st, subTxt = '', cls = '';
+  if (!open) { st = s.round.status === 'LOCKED' ? (sub ? 'Submitted (locked)' : 'Not submitted (locked)') : s.round.status === 'PROCESSED' ? 'Round complete' : 'Waiting for round to open'; cls = sub ? 'pos' : 'text-orange-300'; }
+  else if (sub) { st = '&#10003; Submitted'; cls = 'pos'; subTxt = `Submitted at ${timeOf(d.submittedAt)}. ` + (s.round.allowEdit ? 'You can still edit until the deadline.' : 'Editing is disabled.'); }
+  else if (d?.status === 'DRAFT') { st = 'Draft saved'; cls = 'text-amber-300'; subTxt = `Saved at ${timeOf(d.savedAt)}. Not submitted yet.`; }
+  else { st = 'Not submitted'; cls = 'text-amber-300'; subTxt = 'Your decisions only count once you submit them.'; }
+  if (S.dirty && open) subTxt += ' (Unsaved changes.)';
+  $('#s-status').innerHTML = st; $('#s-status').className = 'mt-1 font-semibold ' + cls; $('#s-sub').textContent = subTxt;
+  const edit = canEdit(), hasErr = (p?.errors || []).length > 0;
+  $('#btn-draft').disabled = !edit || sub || S.busy; $('#btn-draft').classList.toggle('hidden', sub);
+  $('#btn-submit').disabled = !edit || hasErr || S.busy; $('#btn-submit').textContent = sub ? 'Update submission' : 'Lock in decisions';
 }
 
-/* ---- actions ---- */
-$('#btn-submit').addEventListener('click', () => {
-  const s = S.state; if (!s || s.round.status !== 'OPEN') return;
-  const errs = validate();
-  if (Object.keys(errs).length) { renderSubmission(); toast('Fix the highlighted items first.', 'error'); return; }
-  const est = estimate();
-  openModal(`
-    <h3 class="font-display text-xl font-bold text-cream-100">Lock in your decisions?</h3>
-    <p class="text-sm text-cream-400/70 mt-2 leading-relaxed">Round ${s.round.number} · total spend <strong class="text-cream-100">${inr(est.total)}</strong>. You can still edit and resubmit until the deadline.</p>
-    <div class="mt-5 flex flex-col-reverse sm:flex-row gap-2.5">
-      <button class="btn btn-ghost flex-1" onclick="closeModal()">Cancel</button>
-      <button class="btn btn-gold flex-1" id="confirm-yes">Confirm</button>
-    </div>`);
-  $('#confirm-yes').onclick = () => submitDecision(false);
-});
-$('#btn-draft').addEventListener('click', () => submitDecision(true));
-
-async function submitDecision(isDraft) {
-  closeModal();
-  if (S.busy) return;
+$('#btn-draft').addEventListener('click', async () => {
   S.busy = true; renderSubmission();
-  const r = await api(isDraft ? 'saveDraft' : 'submit', { decision: S.dec, round: S.state.round.number });
-  S.busy = false;
-  if (!r.success) { toast(r.message || 'Could not save your decisions.', 'error'); renderSubmission(); return; }
-  S.dirty = false;
-  toast(isDraft ? 'Draft saved.' : 'Decisions locked in.', 'ok');
-  await refreshState(false);
+  const r = await api('saveDraft', S.dec); S.busy = false;
+  if (r.success) { S.dirty = false; toast('Draft saved.', 'ok'); await refreshState(false); }
+  else { toast(r.message, 'error'); applyServerErrors(r); await refreshState(false); }
+  renderSubmission();
+});
+$('#btn-submit').addEventListener('click', () => {
+  const s = S.state, p = S.preview, d = S.dec, tier = s.limits.tiers.find(t => t.tier === d.qualityTier);
+  const resp = s.crisis?.responses.find(r => r.id === d.crisisResponse);
+  const rows = [['Price per plate', inr(d.price)], ['Staff', num(d.staff)], ['Plates to cook', num(d.production)], ['Ingredient quality', tier ? `${tier.tier}. ${tier.name}` : d.qualityTier], ['Marketing', inr(d.marketing)], ['Training', inr(d.training)]];
+  if (s.crisis) rows.push(['Crisis response', resp ? resp.label : 'Not chosen']);
+  openModal(`<div class="flex items-start justify-between gap-2"><h3 class="font-display text-xl font-bold text-cream-100">Lock in your decisions</h3><button onclick="closeModal()" class="text-cream-400/60 hover:text-cream-100 text-2xl leading-none -mt-1">&times;</button></div>
+    <p class="text-sm text-cream-400/70 mt-1">Round ${s.round.number}. ${s.round.allowEdit ? 'You can edit again before the deadline.' : 'Once you confirm, these are final.'}</p>
+    <div class="mt-4 text-sm divide-y divide-white/10">${rows.map(r => `<div class="flex justify-between py-2"><span class="text-cream-400/70">${r[0]}</span><strong class="text-cream-100">${esc(r[1])}</strong></div>`).join('')}</div>
+    ${p?.costs ? `<div class="flex justify-between mt-3 text-sm"><span class="text-cream-400/70">Total spending</span><strong class="text-gold-400">${inr(p.costs.total)}</strong></div>` : ''}
+    <div class="flex gap-3 mt-6 justify-end"><button class="btn btn-ghost" id="cf-no">Go back</button><button class="btn btn-gold" id="cf-yes">Confirm and submit</button></div>`);
+  $('#cf-no').onclick = closeModal;
+  $('#cf-yes').onclick = async () => {
+    $('#cf-yes').disabled = true; $('#cf-yes').textContent = 'Submitting'; S.busy = true;
+    const r = await api('submitDecision', S.dec); S.busy = false; closeModal();
+    if (r.success) { S.dirty = false; toast('Decisions locked in.', 'ok'); Notifications.add('Submitted', 'Your decisions are in for this round.', 'success'); }
+    else { toast(r.message, 'error'); applyServerErrors(r); }
+    await refreshState(false); renderSubmission();
+  };
+});
+function applyServerErrors(r) {
+  const errs = r.data?.errors; if (!errs) return;
+  S.preview = { ...(S.preview || { cash: 0, warnings: [] }), errors: errs }; renderConsequences();
 }
 
-/* ---- section content ---- */
-function row(l, v) { return `<div class="flex justify-between gap-3"><span class="text-cream-400/70">${esc(l)}</span><span class="font-semibold text-cream-100">${v}</span></div>`; }
-function fmtField(f, v) { return f.unit === '₹' ? inr(v) : num(v); }
+/* ---- leaderboard ---- */
+function teamLogoCell(teamId, teamName) {
+  const initial = (teamName || '?').trim()[0].toUpperCase();
+  const safeId = esc(String(teamId || teamName || '').replace(/[^A-Za-z0-9-]/g, ''));
+  return `<div class="team-logo-sm">
+    <span>${initial}</span>
+    <img src="assets/teams/${safeId}.png" alt="" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()">
+  </div>`;
+}
+function openLeaderboard() {
+  openModal('<p class="text-sm text-cream-400/60">Loading leaderboard…</p>');
+  api('getLeaderboard').then(r => {
+    if (!r.success) { openModal(`<p class="text-sm text-cream-400/70">${esc(r.message)}</p><div class="mt-4 text-right"><button class="btn btn-ghost" onclick="closeModal()">Close</button></div>`); return; }
+    openModal(`<div class="flex items-start justify-between gap-2"><h3 class="font-display text-xl font-bold text-cream-100">Leaderboard</h3><button onclick="closeModal()" class="text-cream-400/60 hover:text-cream-100 text-2xl leading-none -mt-1">&times;</button></div>
+      <p class="text-xs text-cream-400/60 mt-1">Your score blends cash, market share, reputation, and the judges' call.</p>
+      <div class="overflow-x-auto mt-3"><table class="hist"><thead><tr><th>#</th><th style="text-align:left">Team</th><th>Score</th><th>Cash</th><th>Share</th><th>Rep.</th></tr></thead><tbody>
+      ${r.data.rows.map(x => `<tr class="${x.isYou ? 'text-gold-400 font-bold' : ''}"><td>${x.rank}</td><td style="text-align:left"><div class="team-cell">${teamLogoCell(x.teamId, x.teamName)}<span>${esc(x.teamName)}${x.isYou ? ' (you)' : ''}</span></div></td><td>${x.score.toFixed(1)}</td><td>${inr(x.cash)}</td><td>${x.marketShare.toFixed(1)}%</td><td>${Math.round(x.reputation)}</td></tr>`).join('')}
+      </tbody></table></div><div class="mt-5 text-right"><button class="btn btn-ghost" onclick="closeModal()">Close</button></div>`);
+  });
+}
+$('#btn-board').addEventListener('click', openLeaderboard);
+
+/* ===========================================================
+   Sidebar navigation logic
+   =========================================================== */
+const MORE_SECTIONS = ['inventory', 'auctions', 'results'];
+
+function switchSection(section, skipScroll) {
+  S.activeSection = section;
+  $$('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.section === section));
+  $$('[data-section-panel]').forEach(p => p.classList.toggle('hidden', p.dataset.sectionPanel !== section));
+  $$('.bnav-item').forEach(b => {
+    if (b.dataset.section) b.classList.toggle('active', b.dataset.section === section);
+    else if (b.dataset.more) b.classList.toggle('active', MORE_SECTIONS.includes(section));
+  });
+  renderSectionContent();
+  if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+$$('.nav-item').forEach(item => {
+  item.addEventListener('click', () => switchSection(item.dataset.section));
+});
+
+$('#sidebar-toggle').addEventListener('click', () => {
+  $('#sidebar').classList.toggle('collapsed');
+});
+
+$$('.bnav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    if (item.dataset.more) openMoreSheet();
+    else switchSection(item.dataset.section);
+  });
+});
+
+function openMoreSheet() {
+  const sheet = $('#more-sheet');
+  sheet.hidden = false;
+  document.body.style.overflow = 'hidden';
+  $$('#more-sheet [data-more-section]').forEach(b => {
+    const active = b.dataset.moreSection === S.activeSection;
+    b.style.background = active ? 'rgba(255,107,53,.1)' : '';
+    b.style.borderColor = active ? 'rgba(255,107,53,.25)' : 'transparent';
+  });
+}
+function closeMoreSheet() {
+  $('#more-sheet').hidden = true;
+  document.body.style.overflow = '';
+}
+$$('#more-sheet [data-more-section]').forEach(item => {
+  item.addEventListener('click', () => {
+    switchSection(item.dataset.moreSection);
+    closeMoreSheet();
+  });
+});
+$$('#more-sheet [data-close-sheet]').forEach(el => el.addEventListener('click', closeMoreSheet));
+$('#sheet-help').addEventListener('click', () => { closeMoreSheet(); setTimeout(() => startTour(), 200); });
+$('#sheet-logout').addEventListener('click', () => { closeMoreSheet(); $('#btn-logout').click(); });
+$('#sheet-leaderboard').addEventListener('click', () => { closeMoreSheet(); setTimeout(openLeaderboard, 200); });
 
 function renderSectionContent() {
-  const s = S.state; if (!s) return;
-  const d = S.dec, P = s.scenario.params, m = s.metrics;
+  const sec = S.activeSection;
+  if (!S.state) return;
+  const s = S.state, m = s.metrics, d = S.dec, L = s.limits;
 
-  const ds = $('#dec-summary');
-  if (ds) ds.innerHTML = FIELDS.map(f => row(f.label, fmtField(f, d[f.k]))).join('')
-    + row('Ingredient quality', esc(tierById(s, d.qualityTier).name))
-    + (s.crisis ? row('Crisis response', esc(d.crisisResponse || '—')) : '')
-    + row('Estimated spend', inr(estimate().total));
+  if (sec === 'decisions') {
+    const tier = L.tiers.find(t => t.tier === d.qualityTier);
+    const resp = s.crisis?.responses.find(r => r.id === d.crisisResponse);
+    const el = $('#dec-summary');
+    if (el) el.innerHTML = `
+      <div class="flex justify-between"><span class="text-cream-400/70">Price</span><span class="font-semibold text-cream-100">${inr(d.price)}</span></div>
+      <div class="flex justify-between"><span class="text-cream-400/70">Staff</span><span class="font-semibold text-cream-100">${num(d.staff)}</span></div>
+      <div class="flex justify-between"><span class="text-cream-400/70">Plates to cook</span><span class="font-semibold text-cream-100">${num(d.production)}</span></div>
+      <div class="flex justify-between"><span class="text-cream-400/70">Quality tier</span><span class="font-semibold text-cream-100">${tier ? tier.name : d.qualityTier}</span></div>
+      <div class="flex justify-between"><span class="text-cream-400/70">Marketing</span><span class="font-semibold text-cream-100">${inr(d.marketing)}</span></div>
+      <div class="flex justify-between"><span class="text-cream-400/70">Training</span><span class="font-semibold text-cream-100">${inr(d.training)}</span></div>
+      ${s.crisis ? `<div class="flex justify-between"><span class="text-cream-400/70">Crisis response</span><span class="font-semibold text-red-300">${resp ? resp.label : 'Not chosen'}</span></div>` : ''}
+      <button class="btn btn-gold w-full !text-sm !py-2.5 mt-3" onclick="document.getElementById('tour-submit').scrollIntoView({behavior:'smooth'})">Go to submission →</button>
+    `;
+  }
 
-  const inv = $('#inv-tiles');
-  if (inv) inv.innerHTML =
-    tile('Plates in stock', num(m.inventory), 'carried over') +
-    tile('Spoilage rate', Math.round((P.spoilageRate || 0) * 100) + '%', 'of unsold stock') +
-    tile('Quality', Math.round(m.quality) + '<span class="text-sm text-cream-400/60">/100</span>', '', bar(m.quality)) +
-    tile('Reputation', Math.round(m.reputation) + '<span class="text-sm text-cream-400/60">/100</span>', '', bar(m.reputation));
-  const invd = $('#inv-detail');
-  if (invd) invd.innerHTML = `You are carrying <strong class="text-cream-100">${num(m.inventory)}</strong> plates into this round. Cooking <strong class="text-cream-100">${num(d.production)}</strong> plates gives you <strong class="text-cream-100">${num((Number(m.inventory) || 0) + (Number(d.production) || 0))}</strong> available to sell. Anything left over spoils at <strong class="text-cream-100">${Math.round((P.spoilageRate || 0) * 100)}%</strong> per round.`;
+  if (sec === 'inventory') {
+    const inv = $('#inv-tiles');
+    if (inv) inv.innerHTML = tile('Current stock', num(m.inventory), 'plates') + tile('Spoilage rate', Math.round(s.scenario.params.spoilageRate * 100) + '%', 'per round');
+    const det = $('#inv-detail');
+    if (det) {
+      const upcoming = s.scenario.params.spoilageRate * m.inventory;
+      det.innerHTML = `Unsold plates spoil at the end of each round. At the current spoilage rate, you could lose about <strong class="text-gold-400">${num(upcoming)} plates</strong> next round if they remain unsold.<br><br>Plan production carefully. Cooking more than you can sell wastes ingredients.`;
+    }
+  }
 
-  renderAuctions();
-  renderResults();
+  if (sec === 'results') {
+    const el = $('#results-content');
+    if (el) el.innerHTML = `
+      <p class="text-sm text-cream-400/70 leading-relaxed">After each round, results are processed and your financial history updates. Use the leaderboard to see where you stand.</p>
+      <button class="btn btn-gold mt-3 w-full !text-sm" onclick="document.getElementById('btn-board').click()">View leaderboard →</button>
+    `;
+  }
+
+  if (sec === 'auctions') {
+    renderAuctions();
+  }
 }
 
-/* ---- auctions ---- */
+/* ---- Auctions ---- */
 function renderAuctions() {
-  const s = S.state, list = s.auctions || [], el = $('#auction-list');
+  const el = $('#auction-list');
   if (!el) return;
-  if (!list.length) {
-    el.innerHTML = `<div class="tile text-center text-cream-400/60 text-sm py-6">No auctions running right now. Check back next round.</div>`;
+  const s = S.state;
+  if (!s) return;
+  const auctions = s.auctions || [];
+  if (!auctions.length) {
+    el.innerHTML = '<div class="tile text-center text-cream-400/60 text-sm py-6">No auctions on the table right now. The event controller will announce them.</div>';
     return;
   }
-  const open = s.round.status === 'OPEN';
-  el.innerHTML = list.map(a => {
-    const settled = a.status === 'SETTLED';
-    const badge = settled
-      ? `<span class="pill ${a.myBidStatus === 'WON' ? 'p-open' : 'p-wait'}">${esc(a.myBidStatus || 'SETTLED')}</span>`
-      : `<span class="pill p-open">OPEN</span>`;
-    return `
-    <div class="dcard">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <div class="dlabel">${esc(a.item || 'Contract')}</div>
-          <div class="dhelp">${esc(a.client || '')} · contract value ${inr(a.contractValue)} · round ${a.round}</div>
+  const roundOpen = s.round.status === 'OPEN';
+
+  el.innerHTML = auctions.map(a => {
+    const isOpen = a.status === 'OPEN' && roundOpen;
+    const isSettled = a.status === 'SETTLED';
+    const isClosed = a.status === 'CLOSED';
+
+    const pill = isOpen ? '<span class="pill p-open">OPEN</span>'
+      : isSettled ? '<span class="pill p-done">SETTLED</span>'
+      : isClosed ? '<span class="pill p-locked">CLOSED</span>'
+      : '<span class="pill p-wait">' + esc(a.status) + '</span>';
+
+    let myStatus = '', myCls = 'text-cream-400/70';
+    if (!a.myBidStatus) { myStatus = 'No bid from you yet.'; }
+    else if (a.myBidStatus === 'ACTIVE' && a.isWinning) { myStatus = 'You are on top at ' + inr(a.myBid) + '.'; myCls = 'text-emerald-300 font-semibold'; }
+    else if (a.myBidStatus === 'ACTIVE') { myStatus = 'Your bid: ' + inr(a.myBid); myCls = 'text-cream-100'; }
+    else if (a.myBidStatus === 'OUTBID') { myStatus = 'Outbid. Your last bid: ' + inr(a.myBid); myCls = 'text-amber-300'; }
+    else if (a.myBidStatus === 'WON') { myStatus = 'Won at ' + inr(a.winningBid) + '.'; myCls = 'text-emerald-300 font-semibold'; }
+    else if (a.myBidStatus === 'LOST') { myStatus = 'Lost. Winning bid: ' + inr(a.winningBid); }
+    else if (a.myBidStatus === 'FAILED') { myStatus = 'Won but could not afford to fulfil. Contract voided.'; myCls = 'text-red-300'; }
+
+    let bidUI = '';
+    if (isOpen && a.myBidStatus !== 'WON') {
+      const myActive = a.myBidStatus === 'ACTIVE' && a.myBid > 0;
+      const minNext = myActive ? a.myBid + a.bidIncrement : Math.max(a.minBid, (a.highestBid || 0) + a.bidIncrement);
+      const planned = a.myBid || minNext;
+      const prodCost = a.estimatedProductionCost || 0;
+      const net = a.contractValue - planned - prodCost;
+      bidUI = `
+        <div class="mt-3 flex flex-wrap gap-2 items-stretch">
+          <div class="numwrap flex-1 min-w-0">
+            <span>₹</span>
+            <input type="number" id="bid-${a.id}" min="${minNext}" value="${planned}" step="${a.bidIncrement}">
+          </div>
+          <button class="btn btn-gold" data-bid-auction="${a.id}">${myActive ? 'Raise bid' : 'Place bid'}</button>
         </div>
-        ${badge}
-      </div>
-      <div class="flex flex-wrap items-center gap-3 text-xs text-cream-400/70">
-        <span>Highest bid: <strong class="text-cream-100">${inr(a.highestBid || 0)}</strong></span>
-        <span>Your bid: <strong class="text-cream-100">${a.myBid ? inr(a.myBid) : '—'}</strong></span>
-        ${a.winningBid ? `<span>Won at: <strong class="text-cream-100">${inr(a.winningBid)}</strong></span>` : ''}
-      </div>
-      ${settled ? '' : `
-      <div class="flex items-center gap-2 mt-3">
-        <div class="numwrap"><span>₹</span><input type="number" id="bid-${esc(a.id)}" value="${a.myBid || ''}" min="0" step="500" placeholder="Your bid"></div>
-        <button class="btn btn-gold !py-2 !px-4" data-bid="${esc(a.id)}" ${open ? '' : 'disabled'}>Place bid</button>
-      </div>`}
-    </div>`;
+        <p class="text-[11px] text-cream-400/60 mt-1.5 leading-relaxed">
+          Min next: ${inr(minNext)} · Increment: ${inr(a.bidIncrement)} ·
+          If you win: pay bid + <strong class="text-cream-100">${inr(prodCost)}</strong> ingredients (tier ${a.myTier}),
+          receive <strong class="text-gold-400">${inr(a.contractValue)}</strong>, net <strong class="${net >= 0 ? 'text-emerald-300' : 'text-red-300'}">${inr(net)}</strong>
+        </p>`;
+    } else if (isSettled && a.myBidStatus === 'WON') {
+      bidUI = `<div class="mt-3 rounded-lg bg-emerald-500/10 border border-emerald-400/30 p-3 text-sm text-emerald-200">Contract won. You paid ${inr(a.winningBid)} + ${inr(a.estimatedProductionCost || 0)} in ingredients and received ${inr(a.contractValue)}. Reputation +5.</div>`;
+    } else if (isSettled && a.winnerTeamId && a.winnerTeamId !== '') {
+      bidUI = `<div class="mt-3 rounded-lg bg-white/5 border border-white/10 p-3 text-xs text-cream-400/70">Won by another team at ${inr(a.winningBid)}.</div>`;
+    }
+
+    return `
+      <div class="dcard" style="border-color:rgba(255,107,53,.2)">
+        <div class="flex justify-between items-start gap-2">
+          <div class="min-w-0">
+            <div class="font-display text-base sm:text-lg font-bold text-cream-100">${esc(a.item)}</div>
+            <div class="text-xs text-cream-400/70 mt-0.5">${esc(a.client)} · Round ${a.round}</div>
+          </div>
+          ${pill}
+        </div>
+        <p class="text-sm text-cream-400/80 mt-2 leading-relaxed">${esc(a.description)}</p>
+        <div class="grid grid-cols-3 gap-2 mt-3">
+          <div class="tile"><div class="tile-l">Contract</div><div class="tile-v text-gold-400">${inr(a.contractValue)}</div></div>
+          <div class="tile"><div class="tile-l">Plates</div><div class="tile-v">${num(a.platesRequired)}</div></div>
+          <div class="tile"><div class="tile-l">Highest bid</div><div class="tile-v">${a.highestBid ? inr(a.highestBid) : 'None yet'}</div></div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-white/10">
+          <div class="flex justify-between text-xs gap-2">
+            <span class="text-cream-400/70 shrink-0">Your status</span>
+            <span class="${myCls} text-right">${myStatus}</span>
+          </div>
+          ${bidUI}
+        </div>
+      </div>`;
   }).join('');
-}
-$('#auction-list').addEventListener('click', async e => {
-  const btn = e.target.closest('[data-bid]'); if (!btn) return;
-  const id = btn.dataset.bid;
-  const inp = document.getElementById('bid-' + id);
-  const amount = Number(inp?.value) || 0;
-  if (amount <= 0) { toast('Enter a bid amount first.', 'error'); return; }
-  btn.disabled = true;
-  const r = await api('placeBid', { auctionId: id, amount });
-  if (r.success) { toast('Bid placed.', 'ok'); await refreshState(false); }
-  else { toast(r.message || 'Bid failed.', 'error'); btn.disabled = false; }
-});
 
-/* ---- results + leaderboard ---- */
-function renderResults() {
-  const s = S.state, el = $('#results-content'); if (!el) return;
-  const h = s.history || [], last = h[h.length - 1];
-  let html = '';
-  if (!last) {
-    html = '<p class="text-sm text-cream-400/60">No processed rounds yet.</p>';
-  } else {
-    html = `<div class="grid grid-cols-2 gap-3">
-      ${tile('Round', last.round, last.auto ? 'auto-repeated' : 'processed')}
-      ${tile('Sold', `${num(last.sold)}<span class="text-sm text-cream-400/60"> / ${num(last.demand)}</span>`, 'plates vs demand')}
-      ${tile('Revenue', inr(last.revenue), '')}
-      ${tile('Profit', `<span class="${signCls(last.profit)}">${inr(last.profit)}</span>`, '')}
-    </div>`;
-  }
-  if (s.leaderboardVisible && (s.leaderboard || []).length) {
-    html += `<h3 class="text-[11px] uppercase tracking-widest text-cream-400/60 mt-5 mb-2 font-bold">Leaderboard</h3>
-      <div class="overflow-x-auto"><table class="hist"><thead><tr><th>#</th><th>Team</th><th>Score</th><th>Profit</th></tr></thead><tbody>
-      ${s.leaderboard.map(r => `<tr><td>${r.rank}</td><td><div class="team-cell"><span class="team-logo-sm"><span>${esc((r.teamName || '?').trim()[0].toUpperCase())}</span></span>${esc(r.teamName)}</div></td><td>${num(r.score)}</td><td class="${signCls(r.profit)}">${inr(r.profit)}</td></tr>`).join('')}
-      </tbody></table></div>`;
-  } else {
-    html += `<p class="text-xs text-cream-400/50 mt-4">The leaderboard is hidden until results are published.</p>`;
-  }
-  el.innerHTML = html;
-}
-
-/* ---- navigation ---- */
-const SECTIONS = ['overview', 'decisions', 'market', 'inventory', 'finance', 'auctions', 'results'];
-function switchSection(name, silent) {
-  if (!SECTIONS.includes(name)) name = 'overview';
-  S.activeSection = name;
-  SECTIONS.forEach(n => {
-    const p = document.querySelector(`[data-section-panel="${n}"]`);
-    if (p) p.classList.toggle('hidden', n !== name);
+  $$('[data-bid-auction]').forEach(btn => {
+    btn.addEventListener('click', () => placeBidUI(btn.dataset.bidAuction));
   });
-  $$('#sidebar-nav .nav-item').forEach(el => el.classList.toggle('active', el.dataset.section === name));
-  $$('.bnav-item[data-section]').forEach(el => el.classList.toggle('active', el.dataset.section === name));
-  renderSectionContent();
-  closeSheet();
-  if (silent) return;
-  if (innerWidth < 1024) {
-    const p = document.querySelector(`[data-section-panel="${name}"]`);
-    if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  } else {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
 }
-$('#sidebar-nav').addEventListener('click', e => {
-  const item = e.target.closest('.nav-item'); if (!item) return;
-  switchSection(item.dataset.section);
-});
-$$('.bnav-item[data-section]').forEach(btn => btn.addEventListener('click', () => switchSection(btn.dataset.section)));
-$$('.bnav-item[data-more]').forEach(btn => btn.addEventListener('click', openSheet));
-$('#sidebar-toggle').addEventListener('click', () => $('#sidebar').classList.toggle('collapsed'));
-$('#btn-board').addEventListener('click', () => { switchSection('results'); });
 
-/* ---- more sheet ---- */
-function openSheet() { $('#more-sheet').hidden = false; }
-function closeSheet() { $('#more-sheet').hidden = true; }
-$('#more-sheet').addEventListener('click', e => {
-  if (e.target.closest('[data-close-sheet]')) { closeSheet(); return; }
-  const sec = e.target.closest('[data-more-section]');
-  if (sec) { switchSection(sec.dataset.moreSection); }
-});
-$('#sheet-leaderboard').addEventListener('click', () => { closeSheet(); switchSection('results'); });
-$('#sheet-logout').addEventListener('click', doLogout);
-
-addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  if (!$('#modal').hidden) closeModal();
-  else if (!$('#more-sheet').hidden) closeSheet();
-});
+async function placeBidUI(auctionId) {
+  const input = $('#bid-' + auctionId);
+  if (!input) return;
+  const amount = Number(input.value);
+  if (!isFinite(amount) || amount <= 0) { toast('Enter a valid bid amount.', 'error'); return; }
+  const btn = document.querySelector('[data-bid-auction="' + auctionId + '"]');
+  const orig = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Placing bid'; }
+  const r = await api('placeBid', { auctionId, amount });
+  if (btn) { btn.disabled = false; btn.textContent = orig; }
+  if (r.success) { toast('Bid placed: ' + inr(amount), 'ok'); await refreshState(false); }
+  else { toast(r.message, 'error'); }
+}
 
 /* ===========================================================
-   mockApi — sample data for ?preview=1
+   Sample-data preview (?preview=1) — no backend, no credentials
    =========================================================== */
-const MOCK = { saved: null, bids: {} };
-
-function buildMockState() {
-  const now = Date.now();
-  const history = [
-    { round: 1, sold: 382, demand: 410, revenue: 133700, costs: 118400, profit: 15300, marketShare: 22.4, price: 350, staff: 8, production: 400, marketing: 5000, training: 2000, qualityTier: 2, auto: false },
-    { round: 2, sold: 421, demand: 460, revenue: 147350, costs: 126900, profit: 20450, marketShare: 24.1, price: 350, staff: 9, production: 450, marketing: 6000, training: 2500, qualityTier: 2, auto: false }
-  ];
-  const cumProfit = history.reduce((a, r) => a + r.profit, 0);
+const MOCK = { t0: Date.now(), dec: null, cash: 212500 };
+function mockScenario() {
+  const upd = Date.now() - MOCK.t0 > 45000;
   return {
-    team: { teamId: 'T-BIR-001', teamName: 'Preview Biryani Co.', members: 'Ayesha, Bilal, Zara' },
-    round: { number: 3, total: 6, status: 'OPEN', deadline: now + 1000 * 60 * 14, serverTime: now },
-    scenario: {
-      name: 'Festive Season Surge', description: 'Wedding season is in full swing. Footfall is up across the board, but ingredient prices have crept higher.',
-      difficulty: 'medium', effectiveRound: 3,
-      params: { demandMultiplier: 1.18, rawMaterialCost: 120, competitorPrice: 360, wageCost: 1800, fixedCost: 25000, spoilageRate: 0.08 },
-      opportunities: 'Bulk catering enquiries are up. Teams with high reputation can command a premium price.',
-      risks: 'Raw material costs are elevated. Over-cooking risks spoilage at 8%.',
-      version: 3
-    },
-    upcoming: { name: 'Monsoon Slump', description: 'Demand is expected to fall sharply', effectiveRound: 4 },
-    crisis: {
-      id: 'CR-3', title: 'Supplier Shortage',
-      description: 'Your main rice supplier has missed two deliveries. Prices are up and stock is thin.',
-      options: [
-        { id: 'spot', label: 'Buy at spot price', note: 'Higher cost, no disruption' },
-        { id: 'alt', label: 'Switch to an alternate supplier', note: 'Small quality hit' },
-        { id: 'ration', label: 'Ration existing stock', note: 'Capacity reduced this round' }
-      ]
-    },
-    limits: {
-      price: { min: 150, max: 900 },
-      staff: { min: 4, max: 20 },
-      production: { min: 100, max: 900 },
-      marketing: { min: 0, max: 40000 },
-      training: { min: 0, max: 30000 }
-    },
-    tiers: TIER_FALLBACK,
-    metrics: {
-      inventory: 46, marketShare: 24.1, quality: 68, reputation: 71,
-      cash: 245300 + cumProfit, cumProfit,
-      lastProfit: history[1].profit, lastRevenue: history[1].revenue, lastCosts: history[1].costs
-    },
-    history,
-    decision: null,
-    auctions: [
-      { id: 'A-1', item: 'Corporate catering contract', client: 'Habib Bank', contractValue: 180000, round: 3, status: 'OPEN', highestBid: 42000, myBid: 40000, myBidStatus: 'OUTBID', minBid: 10000 },
-      { id: 'A-2', item: 'University canteen supply', client: 'IBA Karachi', contractValue: 96000, round: 3, status: 'OPEN', highestBid: 0, myBid: 0, myBidStatus: 'ACTIVE', minBid: 5000 },
-      { id: 'A-3', item: 'Airport outlet rights', client: 'CAA', contractValue: 240000, round: 2, status: 'SETTLED', highestBid: 78000, myBid: 60000, myBidStatus: 'LOST', winningBid: 78000 }
-    ],
-    leaderboardVisible: true,
-    leaderboard: [
-      { rank: 1, teamName: 'Spice Route', score: 1840, profit: 128400 },
-      { rank: 2, teamName: 'Preview Biryani Co.', score: 1710, profit: 35750 },
-      { rank: 3, teamName: 'Dum Pukht', score: 1655, profit: 29100 },
-      { rank: 4, teamName: 'Biryani Bros', score: 1520, profit: 18400 }
-    ]
+    id: 'SC-001',
+    name: upd ? 'Rising Costs (live update)' : 'Normal Market',
+    description: upd
+      ? 'A mid-round price shock just hit suppliers. Ingredient costs are up across the board, and margins are tighter than they looked at the start.'
+      : 'Steady demand and stable ingredient prices. A clean round to build your brand and stack some cash.',
+    opportunities: 'Build your brand and a loyal customer base early. Loyalty pays back in later rounds.',
+    risks: 'Competitors are learning too. Do not burn cash chasing volume you cannot sell.',
+    difficulty: upd ? 'Hard' : 'Easy',
+    effectiveRound: 1,
+    params: { demandMultiplier: 1, rawMaterialCost: upd ? 115 : 90, competitorPrice: 250, priceSensitivity: 1.5, wageCost: 3000, fixedCost: 20000, spoilageRate: 0.1 },
+    version: upd ? 'v2' : 'v1'
   };
 }
-
-async function mockApi(action, payload = {}) {
-  await new Promise(r => setTimeout(r, 260));
+function mockCosts(d) {
+  const sc = mockScenario().params, mult = [1, 1.15, 1.35, 1.6, 1.9][(d.qualityTier || 1) - 1], cap = d.staff * 80, prod = Math.min(d.production, cap);
+  const c = { capacity: cap, production: prod, costPerPlate: sc.rawMaterialCost * mult, ingredients: prod * sc.rawMaterialCost * mult, wages: d.staff * sc.wageCost, marketing: d.marketing, training: d.training, fixed: sc.fixedCost, crisis: ({ A: 15000, B: 3000 })[d.crisisResponse] || 0 };
+  c.total = c.ingredients + c.wages + c.marketing + c.training + c.fixed + c.crisis; return c;
+}
+function mockApi(action, p) {
+  const ok = data => Promise.resolve({ success: true, message: 'OK', data });
+  const L = {
+    priceMin: 80, priceMax: 600, productionMin: 0, productionMax: 3000, staffMin: 2, staffMax: 40, marketingMin: 0, marketingMax: 100000, trainingMin: 0, trainingMax: 50000, platesPerStaff: 80,
+    tiers: [['Basic', 20, 1], ['Standard', 40, 1.15], ['Good', 60, 1.35], ['Premium', 80, 1.6], ['Signature', 100, 1.9]].map((t, i) => ({ tier: i + 1, name: t[0], qualityPoints: t[1], costMultiplier: t[2] }))
+  };
   switch (action) {
-    case 'login':
-      return { success: true, data: { sessionToken: 'preview-token', teamId: 'T-BIR-001', teamName: 'Preview Biryani Co.' } };
-    case 'getState':
-      return { success: true, data: buildMockState() };
-    case 'submit':
-    case 'saveDraft':
-      MOCK.saved = payload.decision;
-      return { success: true, data: { status: action === 'submit' ? 'SUBMITTED' : 'DRAFT' } };
-    case 'placeBid':
-      MOCK.bids[payload.auctionId] = payload.amount;
-      return { success: true, data: { auctionId: payload.auctionId, amount: payload.amount, status: 'ACTIVE' } };
-    case 'logout':
-      return { success: true };
-    default:
-      return { success: true, data: {} };
+    case 'login': return p.teamId && p.password ? ok({ sessionToken: 'preview-token', teamId: p.teamId.toUpperCase(), teamName: 'Spice Route' }) : Promise.resolve({ success: false, message: 'Invalid Team ID or password.' });
+    case 'logout': return ok({});
+    case 'getState': return ok({
+      team: { teamId: getSession()?.teamId || 'T-BIR-001', teamName: 'Spice Route', members: 'Preview team' },
+      round: { number: 3, total: 6, status: 'OPEN', deadline: MOCK.t0 + 20 * 60000, serverTime: Date.now(), allowEdit: true, eventName: 'Finfluence 2027' },
+      metrics: { cash: MOCK.cash, inventory: 38, quality: 46, reputation: 54, marketShare: 24.1, lastRevenue: 102500, lastCosts: 98000, lastProfit: 4500, cumProfit: 12500 },
+      scenario: mockScenario(),
+      upcoming: { id: 'SC-002', name: 'Festival Season', effectiveRound: 5, description: 'Crowds are coming. Demand will spike, and so will competitor noise.' },
+      crisis: {
+        id: 'CR-001',
+        title: 'Surprise Health Inspection',
+        description: 'The health inspector is making the rounds this round. Every kitchen is under the microscope.',
+        responses: [
+          { id: 'A', label: 'Deep clean and audit', description: 'Close for a thorough clean and document everything.', cost: 15000 },
+          { id: 'B', label: 'Quick fix', description: 'Tidy up fast and hope the visit lands gently.', cost: 3000 },
+          { id: 'C', label: 'Carry on as usual', description: 'Change nothing. Bet on the inspector having a soft day.', cost: 0 }
+        ]
+      },
+      limits: L,
+      decision: MOCK.dec,
+      history: [
+        { round: 1, price: 250, production: 450, qualityTier: 2, marketing: 10000, staff: 8, training: 5000, demand: 430, sold: 410, revenue: 102500, costs: 98000, profit: 4500, cash: 204500, marketShare: 24.1, auto: false },
+        { round: 2, price: 245, production: 480, qualityTier: 2, marketing: 8000, staff: 8, training: 4000, demand: 520, sold: 478, revenue: 117110, costs: 109110, profit: 8000, cash: 212500, marketShare: 25.3, auto: false }
+      ],
+      auctions: [{
+        id: 'AUC-001', round: 3, item: '250-plate biryani order',
+        description: 'A 250-guest wedding wants your signature Dum Biryani. Big payday, big pressure, and a fixed price on the table.',
+        client: 'Al Makki Wedding Caterers', contractValue: 55000, platesRequired: 250, minBid: 1000, bidIncrement: 500,
+        status: 'OPEN', winnerTeamId: '', winningBid: 0, highestBid: 12500, bidCount: 2,
+        myBid: 10000, myBidStatus: 'OUTBID', isWinning: false,
+        myTier: 2, unitCost: 103.5, estimatedProductionCost: 25875, estimatedNetProfit: 29125
+      }],
+      leaderboardVisible: true
+    });
+    case 'previewDecision': {
+      const d = p, c = mockCosts(d), errors = [], warnings = [];
+      if (c.total > MOCK.cash) errors.push({ field: 'budget', message: `Total spending ${inr(c.total)} is more than your cash ${inr(MOCK.cash)}.` });
+      if (d.production > c.capacity) warnings.push(`Your staff can only cook ${c.capacity} plates.`);
+      return ok({ costs: c, cash: MOCK.cash, cashAfter: MOCK.cash - c.total, errors, warnings });
+    }
+    case 'saveDraft': case 'submitDecision': MOCK.dec = { ...p, status: action === 'submitDecision' ? 'SUBMITTED' : 'DRAFT', savedAt: Date.now(), submittedAt: action === 'submitDecision' ? Date.now() : null }; return ok({});
+    case 'getLeaderboard': return ok({ rows: [
+      { rank: 1, teamId: 'T-BIR-002', teamName: 'Dum Masters', score: 61.2, cash: 240000, marketShare: 31, reputation: 62, judging: 70 },
+      { rank: 2, teamId: 'T-BIR-001', teamName: 'Spice Route', score: 55.4, cash: 212500, marketShare: 25.3, reputation: 54, judging: 60, isYou: true },
+      { rank: 3, teamId: 'T-BIR-003', teamName: 'Saffron Spoon', score: 48.9, cash: 190000, marketShare: 22, reputation: 49, judging: 55 }
+    ] });
+    case 'placeBid': return ok({ auctionId: p.auctionId, bid: p.amount, status: 'ACTIVE' }, 'Bid placed');
+    default: return Promise.resolve({ success: false, message: 'Unsupported in preview.' });
   }
 }
 
 /* ===========================================================
-   bootstrap
+   boot
    =========================================================== */
-(async function init() {
-  setTimeout(() => $('#splash')?.classList.add('hide'), 1700);
-  setTimeout(() => { const sp = $('#splash'); if (sp) sp.remove(); }, 2600);
-
-  if (!API_READY) $('#preview-link')?.classList.remove('hidden');
-
+async function bootApp() {
+  if (!API_READY && !PREVIEW) $('#preview-link').classList.remove('hidden');
+  if (PREVIEW && !getSession()) { $('#teamId').value = 'T-BIR-001'; $('#password').value = 'preview'; }
   const sess = getSession();
   if (sess) {
     const ok = await refreshState(true);
     if (ok) {
       showScreen('app');
       startLoops();
-      if (!localStorage.getItem(tourKey())) setTimeout(() => startTour(), 500);
+      if (!localStorage.getItem(tourKey())) setTimeout(startTour, 300);
+      Notifications.add('Welcome back', `Logged in as ${sess.teamName}. Round ${S.state.round.number} is live.`, 'success');
       return;
     }
+    if (!getSession()) return;
   }
   showScreen('login');
+}
+
+(async function () {
+  const splashMin = new Promise(r => setTimeout(r, PREVIEW ? 1200 : 2800));
+  try { await Promise.all([bootApp(), splashMin]); }
+  catch (e) { console.error(e); }
+  const splash = document.getElementById('splash');
+  if (splash) {
+    splash.classList.add('hide');
+    setTimeout(() => splash.remove(), 700);
+  }
 })();
+
+window.closeModal = closeModal;
+window.switchSection = switchSection;
 </script>
 </body>
 </html>
